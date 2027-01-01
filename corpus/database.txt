@@ -1,0 +1,19 @@
+## Connection pool
+The PostgreSQL connection pool allows a maximum of thirty connections per API instance.
+
+Observe active sessions, wait events, and connection exhaustion signals. Increasing capacity without considering database resources can make contention worse.
+
+## Slow queries
+Investigate PostgreSQL slow queries with EXPLAIN ANALYZE in staging and inspect missing indexes before tuning.
+
+Compare the execution plan with the expected cardinality and collect query duration. Avoid running expensive diagnostics on live workloads without approval.
+
+## Backup restore
+PostgreSQL backup restore drills run every quarter against an isolated database instance.
+
+Record the backup identity and the target environment used in each exercise. Validate data consistency before marking a drill successful.
+
+## Replica recovery
+For PostgreSQL replica lag exceeding sixty seconds, inspect replication slots and network throughput.
+
+Determine whether the replica is receiving changes faster than it can apply them. Record the primary and replica health signals together.

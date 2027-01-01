@@ -1,0 +1,19 @@
+## Canary
+A deployment canary begins with five percent of production traffic and proceeds only after health checks pass.
+
+Observe customer-facing metrics and infrastructure signals before expanding exposure. Preserve a known-good version for recovery.
+
+## Rollback trigger
+The deployment rollback trigger is a sustained error rate above two percent during canary observation.
+
+Compare the signal against the pre-release baseline. Confirm whether a dependency or traffic shift is contributing to the failure.
+
+## Artifacts
+Production deployment artifacts must be signed and verified by the release pipeline before promotion.
+
+Verify the artifact identity and origin as part of the release record. Investigate any signature mismatch before allowing promotion.
+
+## Change freeze
+The deployment change freeze blocks non-emergency production releases during the annual inventory window.
+
+Document exception approvals and the service risk associated with urgent changes. Coordinate with the business owner before releasing.

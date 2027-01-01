@@ -1,0 +1,32 @@
+{
+  "kubernetes.md": [
+    "public"
+  ],
+  "kafka.html": [
+    "public"
+  ],
+  "database.txt": [
+    "public"
+  ],
+  "network.pdf": [
+    "public"
+  ],
+  "observability.md": [
+    "public"
+  ],
+  "security.md": [
+    "public"
+  ],
+  "storage.html": [
+    "public"
+  ],
+  "incident.md": [
+    "public"
+  ],
+  "deployment.txt": [
+    "public"
+  ],
+  "restricted-sre.md": [
+    "sre"
+  ]
+}
