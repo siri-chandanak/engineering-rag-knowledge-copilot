@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "engineering-rag-knowledge-copilot"
+version = "0.1.0"
+description = "Local cited engineering knowledge assistant"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain-core>=0.3,<2", "faiss-cpu>=1.9,<2", "numpy>=1.26,<3",
+  "pypdf>=5,<7", "lxml>=5,<7", "httpx>=0.27,<1",
+  "fastapi>=0.115,<1", "uvicorn>=0.30,<1"
+]
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+[project.scripts]
+engineering-copilot = "engineering_copilot.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+engineering_copilot = ["web.html"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

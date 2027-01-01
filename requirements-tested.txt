@@ -1,0 +1,10 @@
+# Direct versions tested on Python 3.13 Linux; transitive deps not locked.
+langchain-core==1.9.8
+faiss-cpu==1.16.1
+numpy==2.3.5
+pypdf==6.21.4
+lxml==6.1.1
+httpx==0.28.1
+fastapi==0.141.1
+uvicorn==0.52.1
+pytest==9.2.0
