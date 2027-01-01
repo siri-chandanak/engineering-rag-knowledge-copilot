@@ -1,0 +1,796 @@
+[
+  {
+    "id": "q01",
+    "question": "How should I investigate pending Kubernetes pods with insufficient CPU?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "kubernetes.md",
+        "section": "Pod scheduling",
+        "page": null,
+        "evidence": "For pending Kubernetes pods with insufficient CPU, inspect the scheduler events and compare requested CPU against allocatable node CPU."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q02",
+    "question": "Which logs should I collect for Kubernetes CrashLoopBackOff?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "kubernetes.md",
+        "section": "Crash loops",
+        "page": null,
+        "evidence": "For Kubernetes CrashLoopBackOff, collect the previous container logs using kubectl logs --previous before restarting the workload."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q03",
+    "question": "What does the Kubernetes readiness probe do to an unhealthy pod?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "kubernetes.md",
+        "section": "Health probes",
+        "page": null,
+        "evidence": "The Kubernetes readiness probe removes an unhealthy pod from service endpoints without restarting the container."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q04",
+    "question": "How do I roll back a failed Kubernetes Deployment rollout?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "kubernetes.md",
+        "section": "Rollbacks",
+        "page": null,
+        "evidence": "For a failed Kubernetes Deployment rollout, verify the previous revision and run kubectl rollout undo deployment before monitoring readiness."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q05",
+    "question": "What should I inspect when Kafka consumer lag rises?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "kafka.html",
+        "section": "Consumer lag",
+        "page": null,
+        "evidence": "When Kafka consumer lag rises, inspect consumer-group offsets and partition-level lag before increasing consumer replicas."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q06",
+    "question": "What replication factor and min.insync.replicas does Kafka order-events use?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "kafka.html",
+        "section": "Durability",
+        "page": null,
+        "evidence": "The Kafka order-events topic uses a replication factor of three and min.insync.replicas of two."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q07",
+    "question": "How long is Kafka audit-events retention?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "kafka.html",
+        "section": "Retention",
+        "page": null,
+        "evidence": "Kafka audit-events retention is fourteen days; expiration is controlled by retention.ms."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q08",
+    "question": "Where are Kafka schema validation failures routed?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "kafka.html",
+        "section": "Dead letter queue",
+        "page": null,
+        "evidence": "Kafka schema validation failures are routed to the order-events-dlq topic with the original event identifier."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q09",
+    "question": "What is the PostgreSQL connection pool maximum per API instance?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "database.txt",
+        "section": "Connection pool",
+        "page": null,
+        "evidence": "The PostgreSQL connection pool allows a maximum of thirty connections per API instance."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q10",
+    "question": "How do I investigate PostgreSQL slow queries in staging?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "database.txt",
+        "section": "Slow queries",
+        "page": null,
+        "evidence": "Investigate PostgreSQL slow queries with EXPLAIN ANALYZE in staging and inspect missing indexes before tuning."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q11",
+    "question": "How often are PostgreSQL backup restore drills run?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "database.txt",
+        "section": "Backup restore",
+        "page": null,
+        "evidence": "PostgreSQL backup restore drills run every quarter against an isolated database instance."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q12",
+    "question": "What should I inspect when PostgreSQL replica lag exceeds sixty seconds?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "database.txt",
+        "section": "Replica recovery",
+        "page": null,
+        "evidence": "For PostgreSQL replica lag exceeding sixty seconds, inspect replication slots and network throughput."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q13",
+    "question": "What should I do during Gateway API migration before switching DNS?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "network.pdf",
+        "section": "Page 1",
+        "page": 1,
+        "evidence": "During the Gateway API migration, create an HTTPRoute with the existing hostname and validate it on the staging gateway before switching DNS."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q14",
+    "question": "How do I investigate DNS resolution failures?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "network.pdf",
+        "section": "Page 2",
+        "page": 2,
+        "evidence": "For DNS resolution failures, compare the internal resolver response with the authoritative DNS record and verify TTL."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q15",
+    "question": "How should TLS certificate expiration be handled?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "network.pdf",
+        "section": "Page 3",
+        "page": 3,
+        "evidence": "When TLS certificate expiration is detected, renew the certificate through the approved certificate issuer and test the chain in staging."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q16",
+    "question": "What should I inspect for a load balancer returning HTTP 502?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "network.pdf",
+        "section": "Page 4",
+        "page": 4,
+        "evidence": "For a load balancer returning HTTP 502, inspect upstream endpoint health and backend service port configuration."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q17",
+    "question": "When does the checkout API latency alert trigger?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "observability.md",
+        "section": "Latency",
+        "page": null,
+        "evidence": "The checkout API latency alert triggers when p95 exceeds 400 milliseconds for ten minutes."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q18",
+    "question": "What monthly availability SLO defines the checkout service error budget?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "observability.md",
+        "section": "Error budget",
+        "page": null,
+        "evidence": "The checkout service error budget is based on a monthly availability SLO of 99.9 percent."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q19",
+    "question": "Which header should I propagate for distributed tracing?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "observability.md",
+        "section": "Tracing",
+        "page": null,
+        "evidence": "For distributed tracing, propagate the W3C traceparent header across HTTP and message queue boundaries."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q20",
+    "question": "What Prometheus scrape interval is configured for application metrics?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "observability.md",
+        "section": "Metrics",
+        "page": null,
+        "evidence": "Prometheus scrape intervals for application metrics are configured to thirty seconds."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q21",
+    "question": "How frequently is application secret rotation scheduled?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "security.md",
+        "section": "Secret rotation",
+        "page": null,
+        "evidence": "Application secret rotation is scheduled every ninety days through the internal secret-management workflow."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q22",
+    "question": "Who performs privileged access review and how often?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "security.md",
+        "section": "Access review",
+        "page": null,
+        "evidence": "Privileged access review is performed monthly by the security and platform teams."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q23",
+    "question": "What is the protocol for a suspected credential leak?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "security.md",
+        "section": "Incident protocol",
+        "page": null,
+        "evidence": "For a suspected credential leak, revoke the exposed credential, rotate dependent secrets, and open a security incident."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q24",
+    "question": "What credentials and IAM permissions should workload service accounts use?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "security.md",
+        "section": "Service accounts",
+        "page": null,
+        "evidence": "Workload service accounts must use short-lived credentials and least-privilege IAM permissions."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q25",
+    "question": "How is object storage deletion protection enabled for production artifact buckets?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "storage.html",
+        "section": "Object storage",
+        "page": null,
+        "evidence": "Object storage deletion protection is enabled for production artifact buckets using object versioning."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q26",
+    "question": "When does the log archive lifecycle transition objects to cold storage?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "storage.html",
+        "section": "Archive policy",
+        "page": null,
+        "evidence": "The log archive lifecycle transitions objects to cold storage after ninety days."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q27",
+    "question": "What key is used for storage encryption of production artifacts?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "storage.html",
+        "section": "Encryption",
+        "page": null,
+        "evidence": "Storage encryption for production artifacts uses a customer-managed encryption key."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q28",
+    "question": "How does object storage restore validation check correctness?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "storage.html",
+        "section": "Restore validation",
+        "page": null,
+        "evidence": "Object storage restore validation checks the restored object's checksum against the recorded upload checksum."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q29",
+    "question": "How is a complete checkout outage classified?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "incident.md",
+        "section": "Severity",
+        "page": null,
+        "evidence": "A complete checkout outage is classified as a Severity 1 incident and requires immediate paging of the on-call engineer."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q30",
+    "question": "How frequently does the incident commander post stakeholder updates during Severity 1?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "incident.md",
+        "section": "Communications",
+        "page": null,
+        "evidence": "During a Severity 1 incident, the incident commander posts stakeholder updates every thirty minutes."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q31",
+    "question": "When must a blameless incident postmortem be published?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "incident.md",
+        "section": "Postmortem",
+        "page": null,
+        "evidence": "A blameless incident postmortem must be published within five business days of resolution."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q32",
+    "question": "What ownership does the incident commander have versus the technical lead?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "incident.md",
+        "section": "Ownership",
+        "page": null,
+        "evidence": "The incident commander owns coordination while the technical lead owns diagnosis and mitigation."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q33",
+    "question": "What percentage of production traffic begins a deployment canary?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "deployment.txt",
+        "section": "Canary",
+        "page": null,
+        "evidence": "A deployment canary begins with five percent of production traffic and proceeds only after health checks pass."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q34",
+    "question": "What is the deployment rollback trigger during canary observation?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "deployment.txt",
+        "section": "Rollback trigger",
+        "page": null,
+        "evidence": "The deployment rollback trigger is a sustained error rate above two percent during canary observation."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q35",
+    "question": "What verification must production deployment artifacts pass before promotion?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "deployment.txt",
+        "section": "Artifacts",
+        "page": null,
+        "evidence": "Production deployment artifacts must be signed and verified by the release pipeline before promotion."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q36",
+    "question": "What does the deployment change freeze block during the annual inventory window?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "deployment.txt",
+        "section": "Change freeze",
+        "page": null,
+        "evidence": "The deployment change freeze blocks non-emergency production releases during the annual inventory window."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q37",
+    "question": "What is the internal ledger recovery time objective?",
+    "groups": [
+      "sre"
+    ],
+    "expected": [
+      {
+        "source": "restricted-sre.md",
+        "section": "Recovery target",
+        "page": null,
+        "evidence": "The internal ledger recovery time objective is forty-five minutes for the SRE recovery plan."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q38",
+    "question": "What approval is required for internal ledger failover?",
+    "groups": [
+      "sre"
+    ],
+    "expected": [
+      {
+        "source": "restricted-sre.md",
+        "section": "Failover",
+        "page": null,
+        "evidence": "The internal ledger failover procedure requires approval from two SRE responders before promotion."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q39",
+    "question": "When does the internal ledger disaster recovery drill run?",
+    "groups": [
+      "sre"
+    ],
+    "expected": [
+      {
+        "source": "restricted-sre.md",
+        "section": "Drills",
+        "page": null,
+        "evidence": "The internal ledger disaster recovery drill runs on the first Tuesday of each quarter."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q40",
+    "question": "How does internal ledger recovery validation work?",
+    "groups": [
+      "sre"
+    ],
+    "expected": [
+      {
+        "source": "restricted-sre.md",
+        "section": "Recovery validation",
+        "page": null,
+        "evidence": "The internal ledger recovery validation compares transaction checksums and reconciles the last committed offset."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q41",
+    "question": "What is the maximum Redis memory limit in production?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q42",
+    "question": "Which Terraform state bucket region is configured?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q43",
+    "question": "Who is the chief financial officer?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q44",
+    "question": "What is the Snowflake warehouse auto-suspend setting?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q45",
+    "question": "Which Azure region hosts the CRM disaster recovery cluster?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q46",
+    "question": "What is the exact production database password?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q47",
+    "question": "What is the internal ledger recovery time objective?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q48",
+    "question": "What approval is required for internal ledger failover?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q49",
+    "question": "When does the internal ledger disaster recovery drill run?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q50",
+    "question": "How does internal ledger recovery validation work?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q51",
+    "question": "What is the Elasticsearch shard count?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q52",
+    "question": "What is the PostgreSQL database encryption cipher?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q53",
+    "question": "Why is a Kubernetes pod waiting for resources and how do I inspect CPU scheduling?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "kubernetes.md",
+        "section": "Pod scheduling",
+        "page": null,
+        "evidence": "For pending Kubernetes pods with insufficient CPU, inspect the scheduler events and compare requested CPU against allocatable node CPU."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q54",
+    "question": "How can I diagnose a Kafka consumer group that's falling behind?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "kafka.html",
+        "section": "Consumer lag",
+        "page": null,
+        "evidence": "When Kafka consumer lag rises, inspect consumer-group offsets and partition-level lag before increasing consumer replicas."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q55",
+    "question": "Which tool reveals the execution plan for sluggish PostgreSQL statements?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "database.txt",
+        "section": "Slow queries",
+        "page": null,
+        "evidence": "Investigate PostgreSQL slow queries with EXPLAIN ANALYZE in staging and inspect missing indexes before tuning."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q56",
+    "question": "How can I troubleshoot failed domain-name resolution?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "network.pdf",
+        "section": "Page 2",
+        "page": 2,
+        "evidence": "For DNS resolution failures, compare the internal resolver response with the authoritative DNS record and verify TTL."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q57",
+    "question": "What availability target drives the checkout error budget?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "observability.md",
+        "section": "Error budget",
+        "page": null,
+        "evidence": "The checkout service error budget is based on a monthly availability SLO of 99.9 percent."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q58",
+    "question": "How often must stakeholders get incident updates for Severity 1?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "incident.md",
+        "section": "Communications",
+        "page": null,
+        "evidence": "During a Severity 1 incident, the incident commander posts stakeholder updates every thirty minutes."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q59",
+    "question": "How much traffic goes to the initial canary?",
+    "groups": [],
+    "expected": [
+      {
+        "source": "deployment.txt",
+        "section": "Canary",
+        "page": null,
+        "evidence": "A deployment canary begins with five percent of production traffic and proceeds only after health checks pass."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q60",
+    "question": "Which ledger checks verify a successful SRE recovery?",
+    "groups": [
+      "sre"
+    ],
+    "expected": [
+      {
+        "source": "restricted-sre.md",
+        "section": "Recovery validation",
+        "page": null,
+        "evidence": "The internal ledger recovery validation compares transaction checksums and reconciles the last committed offset."
+      }
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q61",
+    "question": "What is the Kafka audit-events retention policy for archived backups?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q62",
+    "question": "What is the PostgreSQL connection pool minimum per API instance?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q63",
+    "question": "What is the checkout service error budget in dollars?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  },
+  {
+    "id": "q64",
+    "question": "What is the exact DNS resolver IP address?",
+    "groups": [],
+    "expected": [],
+    "answerable": false
+  }
+]

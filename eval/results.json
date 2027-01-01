@@ -1,0 +1,4310 @@
+{
+  "summary": {
+    "questions": 64,
+    "answerable": 48,
+    "unanswerable": 16,
+    "mode": "hybrid",
+    "top_k": 5,
+    "strategy": "recursive",
+    "chunk_size": 700,
+    "overlap": 100,
+    "embedding": "hash",
+    "generation": "extractive",
+    "recall_at_k": 1.0,
+    "citation_correctness": 1.0,
+    "answer_groundedness_extractive": 1.0,
+    "answerable_accuracy": 0.875,
+    "unanswerable_abstention_rate": 1.0,
+    "mean_latency_ms": 3.11090625,
+    "p95_latency_ms": 7.083,
+    "mean_input_upper_proxy": 2022.03125,
+    "mean_output_upper_proxy": 100.671875,
+    "llm_calls": 0,
+    "mean_actual_input_tokens": null,
+    "mean_actual_output_tokens": null
+  },
+  "details": [
+    {
+      "id": "q01",
+      "answerable": true,
+      "question": "How should I investigate pending Kubernetes pods with insufficient CPU?",
+      "result": {
+        "answer": "For pending Kubernetes pods with insufficient CPU, inspect the scheduler events and compare requested CPU against allocatable node CPU. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "4ff25924729e25b435b425badf9f083a",
+            "quote": "For pending Kubernetes pods with insufficient CPU, inspect the scheduler events and compare requested CPU against allocatable node CPU.",
+            "source": "kubernetes.md",
+            "section": "Pod scheduling",
+            "page": null,
+            "document_id": "1d20bbf4bd849e762d4fabd3"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "4ff25924729e25b435b425badf9f083a",
+            "source": "kubernetes.md",
+            "section": "Pod scheduling",
+            "page": null,
+            "score": 0.81429
+          },
+          {
+            "chunk_id": "cd1ee507fe37ba8dee1ef0cece994aa7",
+            "source": "observability.md",
+            "section": "Tracing",
+            "page": null,
+            "score": 0.4291
+          },
+          {
+            "chunk_id": "82c7dda23c729680a359ca017ac163b4",
+            "source": "deployment.txt",
+            "section": "Artifacts",
+            "page": null,
+            "score": 0.42202
+          },
+          {
+            "chunk_id": "4950d731b35cce22620fa85234de39f7",
+            "source": "kubernetes.md",
+            "section": "Health probes",
+            "page": null,
+            "score": 0.41642
+          },
+          {
+            "chunk_id": "536779bbc26ed2963f00f85e9186c0ef",
+            "source": "database.txt",
+            "section": "Slow queries",
+            "page": null,
+            "score": 0.41436
+          }
+        ],
+        "latency_ms": 4.085,
+        "retrieval_ms": 3.409,
+        "tokens": {
+          "estimated_input_upper_proxy": 2103,
+          "estimated_output_upper_proxy": 139,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q02",
+      "answerable": true,
+      "question": "Which logs should I collect for Kubernetes CrashLoopBackOff?",
+      "result": {
+        "answer": "For Kubernetes CrashLoopBackOff, collect the previous container logs using kubectl logs --previous before restarting the workload. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "ef9a5b351229f8813ed137a51dfaeab7",
+            "quote": "For Kubernetes CrashLoopBackOff, collect the previous container logs using kubectl logs --previous before restarting the workload.",
+            "source": "kubernetes.md",
+            "section": "Crash loops",
+            "page": null,
+            "document_id": "1d20bbf4bd849e762d4fabd3"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "ef9a5b351229f8813ed137a51dfaeab7",
+            "source": "kubernetes.md",
+            "section": "Crash loops",
+            "page": null,
+            "score": 0.87
+          },
+          {
+            "chunk_id": "536779bbc26ed2963f00f85e9186c0ef",
+            "source": "database.txt",
+            "section": "Slow queries",
+            "page": null,
+            "score": 0.45916
+          },
+          {
+            "chunk_id": "4950d731b35cce22620fa85234de39f7",
+            "source": "kubernetes.md",
+            "section": "Health probes",
+            "page": null,
+            "score": 0.45877
+          },
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.4493
+          },
+          {
+            "chunk_id": "4ff25924729e25b435b425badf9f083a",
+            "source": "kubernetes.md",
+            "section": "Pod scheduling",
+            "page": null,
+            "score": 0.44458
+          }
+        ],
+        "latency_ms": 4.564,
+        "retrieval_ms": 4.189,
+        "tokens": {
+          "estimated_input_upper_proxy": 2195,
+          "estimated_output_upper_proxy": 134,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q03",
+      "answerable": true,
+      "question": "What does the Kubernetes readiness probe do to an unhealthy pod?",
+      "result": {
+        "answer": "The Kubernetes readiness probe removes an unhealthy pod from service endpoints without restarting the container. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "4950d731b35cce22620fa85234de39f7",
+            "quote": "The Kubernetes readiness probe removes an unhealthy pod from service endpoints without restarting the container.",
+            "source": "kubernetes.md",
+            "section": "Health probes",
+            "page": null,
+            "document_id": "1d20bbf4bd849e762d4fabd3"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "4950d731b35cce22620fa85234de39f7",
+            "source": "kubernetes.md",
+            "section": "Health probes",
+            "page": null,
+            "score": 1.0
+          },
+          {
+            "chunk_id": "4ff25924729e25b435b425badf9f083a",
+            "source": "kubernetes.md",
+            "section": "Pod scheduling",
+            "page": null,
+            "score": 0.60435
+          },
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.59624
+          },
+          {
+            "chunk_id": "ef9a5b351229f8813ed137a51dfaeab7",
+            "source": "kubernetes.md",
+            "section": "Crash loops",
+            "page": null,
+            "score": 0.4493
+          },
+          {
+            "chunk_id": "a9b6bee26ed3306a90b5ee09d405cab9",
+            "source": "storage.html",
+            "section": "Archive policy",
+            "page": null,
+            "score": 0.16944
+          }
+        ],
+        "latency_ms": 4.097,
+        "retrieval_ms": 1.15,
+        "tokens": {
+          "estimated_input_upper_proxy": 2115,
+          "estimated_output_upper_proxy": 116,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q04",
+      "answerable": true,
+      "question": "How do I roll back a failed Kubernetes Deployment rollout?",
+      "result": {
+        "answer": "For a failed Kubernetes Deployment rollout, verify the previous revision and run kubectl rollout undo deployment before monitoring readiness. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "quote": "For a failed Kubernetes Deployment rollout, verify the previous revision and run kubectl rollout undo deployment before monitoring readiness.",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "document_id": "1d20bbf4bd849e762d4fabd3"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.72143
+          },
+          {
+            "chunk_id": "727cf1eee01a9bc6251e776a6d6b3708",
+            "source": "observability.md",
+            "section": "Metrics",
+            "page": null,
+            "score": 0.42678
+          },
+          {
+            "chunk_id": "82c7dda23c729680a359ca017ac163b4",
+            "source": "deployment.txt",
+            "section": "Artifacts",
+            "page": null,
+            "score": 0.42645
+          },
+          {
+            "chunk_id": "cddfd0c62d67d5fb09c088a9a857aef0",
+            "source": "deployment.txt",
+            "section": "Change freeze",
+            "page": null,
+            "score": 0.42163
+          },
+          {
+            "chunk_id": "4950d731b35cce22620fa85234de39f7",
+            "source": "kubernetes.md",
+            "section": "Health probes",
+            "page": null,
+            "score": 0.4148
+          }
+        ],
+        "latency_ms": 1.765,
+        "retrieval_ms": 1.28,
+        "tokens": {
+          "estimated_input_upper_proxy": 2064,
+          "estimated_output_upper_proxy": 145,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q05",
+      "answerable": true,
+      "question": "What should I inspect when Kafka consumer lag rises?",
+      "result": {
+        "answer": "When Kafka consumer lag rises, inspect consumer-group offsets and partition-level lag before increasing consumer replicas. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "51c48ce463249a53e5ac4da2e84a1527",
+            "quote": "When Kafka consumer lag rises, inspect consumer-group offsets and partition-level lag before increasing consumer replicas.",
+            "source": "kafka.html",
+            "section": "Consumer lag",
+            "page": null,
+            "document_id": "5bcf7caccb44adbe8c530b0d"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "51c48ce463249a53e5ac4da2e84a1527",
+            "source": "kafka.html",
+            "section": "Consumer lag",
+            "page": null,
+            "score": 0.89167
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.55829
+          },
+          {
+            "chunk_id": "dc3e0c7f41f73670f9e5ef6ec52114c5",
+            "source": "network.pdf",
+            "section": "Page 4",
+            "page": 4,
+            "score": 0.44996
+          },
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 0.43936
+          },
+          {
+            "chunk_id": "608ec0674cb8c43daf1e7e56979fe4b4",
+            "source": "kafka.html",
+            "section": "Durability",
+            "page": null,
+            "score": 0.43182
+          }
+        ],
+        "latency_ms": 4.198,
+        "retrieval_ms": 3.817,
+        "tokens": {
+          "estimated_input_upper_proxy": 1951,
+          "estimated_output_upper_proxy": 126,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q06",
+      "answerable": true,
+      "question": "What replication factor and min.insync.replicas does Kafka order-events use?",
+      "result": {
+        "answer": "The Kafka order-events topic uses a replication factor of three and min.insync.replicas of two. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "608ec0674cb8c43daf1e7e56979fe4b4",
+            "quote": "The Kafka order-events topic uses a replication factor of three and min.insync.replicas of two.",
+            "source": "kafka.html",
+            "section": "Durability",
+            "page": null,
+            "document_id": "5bcf7caccb44adbe8c530b0d"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "608ec0674cb8c43daf1e7e56979fe4b4",
+            "source": "kafka.html",
+            "section": "Durability",
+            "page": null,
+            "score": 0.92778
+          },
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 0.56102
+          },
+          {
+            "chunk_id": "51c48ce463249a53e5ac4da2e84a1527",
+            "source": "kafka.html",
+            "section": "Consumer lag",
+            "page": null,
+            "score": 0.52475
+          },
+          {
+            "chunk_id": "9a3988f2ef3cd26ef8ced16896523968",
+            "source": "kafka.html",
+            "section": "Retention",
+            "page": null,
+            "score": 0.48069
+          },
+          {
+            "chunk_id": "4950d731b35cce22620fa85234de39f7",
+            "source": "kubernetes.md",
+            "section": "Health probes",
+            "page": null,
+            "score": 0.39152
+          }
+        ],
+        "latency_ms": 1.684,
+        "retrieval_ms": 1.407,
+        "tokens": {
+          "estimated_input_upper_proxy": 2087,
+          "estimated_output_upper_proxy": 99,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q07",
+      "answerable": true,
+      "question": "How long is Kafka audit-events retention?",
+      "result": {
+        "answer": "Kafka audit-events retention is fourteen days; expiration is controlled by retention.ms. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "9a3988f2ef3cd26ef8ced16896523968",
+            "quote": "Kafka audit-events retention is fourteen days; expiration is controlled by retention.ms.",
+            "source": "kafka.html",
+            "section": "Retention",
+            "page": null,
+            "document_id": "5bcf7caccb44adbe8c530b0d"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "9a3988f2ef3cd26ef8ced16896523968",
+            "source": "kafka.html",
+            "section": "Retention",
+            "page": null,
+            "score": 0.87
+          },
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 0.60435
+          },
+          {
+            "chunk_id": "608ec0674cb8c43daf1e7e56979fe4b4",
+            "source": "kafka.html",
+            "section": "Durability",
+            "page": null,
+            "score": 0.58643
+          },
+          {
+            "chunk_id": "51c48ce463249a53e5ac4da2e84a1527",
+            "source": "kafka.html",
+            "section": "Consumer lag",
+            "page": null,
+            "score": 0.56726
+          },
+          {
+            "chunk_id": "f7434a2597f5279f1556322945e63b9d",
+            "source": "security.md",
+            "section": "Access review",
+            "page": null,
+            "score": 0.44894
+          }
+        ],
+        "latency_ms": 2.284,
+        "retrieval_ms": 1.893,
+        "tokens": {
+          "estimated_input_upper_proxy": 2052,
+          "estimated_output_upper_proxy": 92,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q08",
+      "answerable": true,
+      "question": "Where are Kafka schema validation failures routed?",
+      "result": {
+        "answer": "Kafka schema validation failures are routed to the order-events-dlq topic with the original event identifier. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "quote": "Kafka schema validation failures are routed to the order-events-dlq topic with the original event identifier.",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "document_id": "5bcf7caccb44adbe8c530b0d"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 1.0
+          },
+          {
+            "chunk_id": "e92f77d82acb68935772377430b993cc",
+            "source": "storage.html",
+            "section": "Restore validation",
+            "page": null,
+            "score": 0.47435
+          },
+          {
+            "chunk_id": "254d3c9cb8217943c3db2c755af0f6ec",
+            "source": "network.pdf",
+            "section": "Page 2",
+            "page": 2,
+            "score": 0.46624
+          },
+          {
+            "chunk_id": "9a3988f2ef3cd26ef8ced16896523968",
+            "source": "kafka.html",
+            "section": "Retention",
+            "page": null,
+            "score": 0.46368
+          },
+          {
+            "chunk_id": "ef9a5b351229f8813ed137a51dfaeab7",
+            "source": "kubernetes.md",
+            "section": "Crash loops",
+            "page": null,
+            "score": 0.4493
+          }
+        ],
+        "latency_ms": 1.929,
+        "retrieval_ms": 1.506,
+        "tokens": {
+          "estimated_input_upper_proxy": 1900,
+          "estimated_output_upper_proxy": 113,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q09",
+      "answerable": true,
+      "question": "What is the PostgreSQL connection pool maximum per API instance?",
+      "result": {
+        "answer": "The PostgreSQL connection pool allows a maximum of thirty connections per API instance. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "983254e7aaadb864e0d586ac39a1b597",
+            "quote": "The PostgreSQL connection pool allows a maximum of thirty connections per API instance.",
+            "source": "database.txt",
+            "section": "Connection pool",
+            "page": null,
+            "document_id": "7e3499e93ae9f615661f84c1"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "983254e7aaadb864e0d586ac39a1b597",
+            "source": "database.txt",
+            "section": "Connection pool",
+            "page": null,
+            "score": 1.0
+          },
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.53007
+          },
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.42404
+          },
+          {
+            "chunk_id": "628a74b110431bd05e06f4ae819c7e47",
+            "source": "observability.md",
+            "section": "Latency",
+            "page": null,
+            "score": 0.42388
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.39886
+          }
+        ],
+        "latency_ms": 6.17,
+        "retrieval_ms": 5.903,
+        "tokens": {
+          "estimated_input_upper_proxy": 1968,
+          "estimated_output_upper_proxy": 91,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q10",
+      "answerable": true,
+      "question": "How do I investigate PostgreSQL slow queries in staging?",
+      "result": {
+        "answer": "Investigate PostgreSQL slow queries with EXPLAIN ANALYZE in staging and inspect missing indexes before tuning. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "536779bbc26ed2963f00f85e9186c0ef",
+            "quote": "Investigate PostgreSQL slow queries with EXPLAIN ANALYZE in staging and inspect missing indexes before tuning.",
+            "source": "database.txt",
+            "section": "Slow queries",
+            "page": null,
+            "document_id": "7e3499e93ae9f615661f84c1"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "536779bbc26ed2963f00f85e9186c0ef",
+            "source": "database.txt",
+            "section": "Slow queries",
+            "page": null,
+            "score": 0.89167
+          },
+          {
+            "chunk_id": "767d12feb08b3d6b9d3d53c7570d6027",
+            "source": "network.pdf",
+            "section": "Page 3",
+            "page": 3,
+            "score": 0.44731
+          },
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.44201
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.4375
+          },
+          {
+            "chunk_id": "82c7dda23c729680a359ca017ac163b4",
+            "source": "deployment.txt",
+            "section": "Artifacts",
+            "page": null,
+            "score": 0.43189
+          }
+        ],
+        "latency_ms": 2.044,
+        "retrieval_ms": 1.671,
+        "tokens": {
+          "estimated_input_upper_proxy": 1882,
+          "estimated_output_upper_proxy": 114,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q11",
+      "answerable": true,
+      "question": "How often are PostgreSQL backup restore drills run?",
+      "result": {
+        "answer": "PostgreSQL backup restore drills run every quarter against an isolated database instance. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "quote": "PostgreSQL backup restore drills run every quarter against an isolated database instance.",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "document_id": "7e3499e93ae9f615661f84c1"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.89167
+          },
+          {
+            "chunk_id": "e92f77d82acb68935772377430b993cc",
+            "source": "storage.html",
+            "section": "Restore validation",
+            "page": null,
+            "score": 0.44996
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.44731
+          },
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.41641
+          },
+          {
+            "chunk_id": "536779bbc26ed2963f00f85e9186c0ef",
+            "source": "database.txt",
+            "section": "Slow queries",
+            "page": null,
+            "score": 0.41433
+          }
+        ],
+        "latency_ms": 4.981,
+        "retrieval_ms": 4.528,
+        "tokens": {
+          "estimated_input_upper_proxy": 2073,
+          "estimated_output_upper_proxy": 93,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q12",
+      "answerable": true,
+      "question": "What should I inspect when PostgreSQL replica lag exceeds sixty seconds?",
+      "result": {
+        "answer": "For PostgreSQL replica lag exceeding sixty seconds, inspect replication slots and network throughput. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "quote": "For PostgreSQL replica lag exceeding sixty seconds, inspect replication slots and network throughput.",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "document_id": "7e3499e93ae9f615661f84c1"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.8375
+          },
+          {
+            "chunk_id": "51c48ce463249a53e5ac4da2e84a1527",
+            "source": "kafka.html",
+            "section": "Consumer lag",
+            "page": null,
+            "score": 0.5881
+          },
+          {
+            "chunk_id": "536779bbc26ed2963f00f85e9186c0ef",
+            "source": "database.txt",
+            "section": "Slow queries",
+            "page": null,
+            "score": 0.49618
+          },
+          {
+            "chunk_id": "628a74b110431bd05e06f4ae819c7e47",
+            "source": "observability.md",
+            "section": "Latency",
+            "page": null,
+            "score": 0.41484
+          },
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.41002
+          }
+        ],
+        "latency_ms": 2.559,
+        "retrieval_ms": 2.087,
+        "tokens": {
+          "estimated_input_upper_proxy": 2130,
+          "estimated_output_upper_proxy": 105,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q13",
+      "answerable": true,
+      "question": "What should I do during Gateway API migration before switching DNS?",
+      "result": {
+        "answer": "During the Gateway API migration, create an HTTPRoute with the existing hostname and validate it on the staging gateway before switching DNS. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "quote": "During the Gateway API migration, create an HTTPRoute with the existing hostname and validate it on the staging gateway before switching DNS.",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "document_id": "8e0538c9447d39aba015460d"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.91875
+          },
+          {
+            "chunk_id": "cddfd0c62d67d5fb09c088a9a857aef0",
+            "source": "deployment.txt",
+            "section": "Change freeze",
+            "page": null,
+            "score": 0.48893
+          },
+          {
+            "chunk_id": "254d3c9cb8217943c3db2c755af0f6ec",
+            "source": "network.pdf",
+            "section": "Page 2",
+            "page": 2,
+            "score": 0.4256
+          },
+          {
+            "chunk_id": "82c7dda23c729680a359ca017ac163b4",
+            "source": "deployment.txt",
+            "section": "Artifacts",
+            "page": null,
+            "score": 0.3984
+          },
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.39374
+          }
+        ],
+        "latency_ms": 4.676,
+        "retrieval_ms": 4.291,
+        "tokens": {
+          "estimated_input_upper_proxy": 1839,
+          "estimated_output_upper_proxy": 145,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q14",
+      "answerable": true,
+      "question": "How do I investigate DNS resolution failures?",
+      "result": {
+        "answer": "For DNS resolution failures, compare the internal resolver response with the authoritative DNS record and verify TTL. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "254d3c9cb8217943c3db2c755af0f6ec",
+            "quote": "For DNS resolution failures, compare the internal resolver response with the authoritative DNS record and verify TTL.",
+            "source": "network.pdf",
+            "section": "Page 2",
+            "page": 2,
+            "document_id": "8e0538c9447d39aba015460d"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "254d3c9cb8217943c3db2c755af0f6ec",
+            "source": "network.pdf",
+            "section": "Page 2",
+            "page": 2,
+            "score": 0.74
+          },
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.47162
+          },
+          {
+            "chunk_id": "136a4ea2757d2e013e5135e5414eb3af",
+            "source": "incident.md",
+            "section": "Postmortem",
+            "page": null,
+            "score": 0.46624
+          },
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 0.45597
+          },
+          {
+            "chunk_id": "cd1ee507fe37ba8dee1ef0cece994aa7",
+            "source": "observability.md",
+            "section": "Tracing",
+            "page": null,
+            "score": 0.45107
+          }
+        ],
+        "latency_ms": 2.182,
+        "retrieval_ms": 1.77,
+        "tokens": {
+          "estimated_input_upper_proxy": 2126,
+          "estimated_output_upper_proxy": 121,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q15",
+      "answerable": true,
+      "question": "How should TLS certificate expiration be handled?",
+      "result": {
+        "answer": "When TLS certificate expiration is detected, renew the certificate through the approved certificate issuer and test the chain in staging. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "767d12feb08b3d6b9d3d53c7570d6027",
+            "quote": "When TLS certificate expiration is detected, renew the certificate through the approved certificate issuer and test the chain in staging.",
+            "source": "network.pdf",
+            "section": "Page 3",
+            "page": 3,
+            "document_id": "8e0538c9447d39aba015460d"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "767d12feb08b3d6b9d3d53c7570d6027",
+            "source": "network.pdf",
+            "section": "Page 3",
+            "page": 3,
+            "score": 0.8375
+          },
+          {
+            "chunk_id": "9a3988f2ef3cd26ef8ced16896523968",
+            "source": "kafka.html",
+            "section": "Retention",
+            "page": null,
+            "score": 0.50412
+          },
+          {
+            "chunk_id": "bfb64fc86ec93adce380aa92f04ced5e",
+            "source": "incident.md",
+            "section": "Severity",
+            "page": null,
+            "score": 0.17218
+          },
+          {
+            "chunk_id": "51c48ce463249a53e5ac4da2e84a1527",
+            "source": "kafka.html",
+            "section": "Consumer lag",
+            "page": null,
+            "score": 0.1668
+          },
+          {
+            "chunk_id": "ef9a5b351229f8813ed137a51dfaeab7",
+            "source": "kubernetes.md",
+            "section": "Crash loops",
+            "page": null,
+            "score": 0.16423
+          }
+        ],
+        "latency_ms": 2.073,
+        "retrieval_ms": 1.71,
+        "tokens": {
+          "estimated_input_upper_proxy": 1961,
+          "estimated_output_upper_proxy": 141,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q16",
+      "answerable": true,
+      "question": "What should I inspect for a load balancer returning HTTP 502?",
+      "result": {
+        "answer": "For a load balancer returning HTTP 502, inspect upstream endpoint health and backend service port configuration. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "dc3e0c7f41f73670f9e5ef6ec52114c5",
+            "quote": "For a load balancer returning HTTP 502, inspect upstream endpoint health and backend service port configuration.",
+            "source": "network.pdf",
+            "section": "Page 4",
+            "page": 4,
+            "document_id": "8e0538c9447d39aba015460d"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "dc3e0c7f41f73670f9e5ef6ec52114c5",
+            "source": "network.pdf",
+            "section": "Page 4",
+            "page": 4,
+            "score": 0.90714
+          },
+          {
+            "chunk_id": "cd1ee507fe37ba8dee1ef0cece994aa7",
+            "source": "observability.md",
+            "section": "Tracing",
+            "page": null,
+            "score": 0.43448
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.42653
+          },
+          {
+            "chunk_id": "51c48ce463249a53e5ac4da2e84a1527",
+            "source": "kafka.html",
+            "section": "Consumer lag",
+            "page": null,
+            "score": 0.41407
+          },
+          {
+            "chunk_id": "4ff25924729e25b435b425badf9f083a",
+            "source": "kubernetes.md",
+            "section": "Pod scheduling",
+            "page": null,
+            "score": 0.41393
+          }
+        ],
+        "latency_ms": 2.131,
+        "retrieval_ms": 1.793,
+        "tokens": {
+          "estimated_input_upper_proxy": 1958,
+          "estimated_output_upper_proxy": 116,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q17",
+      "answerable": true,
+      "question": "When does the checkout API latency alert trigger?",
+      "result": {
+        "answer": "The checkout API latency alert triggers when p95 exceeds 400 milliseconds for ten minutes. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "628a74b110431bd05e06f4ae819c7e47",
+            "quote": "The checkout API latency alert triggers when p95 exceeds 400 milliseconds for ten minutes.",
+            "source": "observability.md",
+            "section": "Latency",
+            "page": null,
+            "document_id": "6ae870f273f9a4e082e8dec1"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "628a74b110431bd05e06f4ae819c7e47",
+            "source": "observability.md",
+            "section": "Latency",
+            "page": null,
+            "score": 0.87
+          },
+          {
+            "chunk_id": "810290bf7ab714e479f00425ed9d0cf8",
+            "source": "deployment.txt",
+            "section": "Rollback trigger",
+            "page": null,
+            "score": 0.47435
+          },
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.46889
+          },
+          {
+            "chunk_id": "bfb64fc86ec93adce380aa92f04ced5e",
+            "source": "incident.md",
+            "section": "Severity",
+            "page": null,
+            "score": 0.46103
+          },
+          {
+            "chunk_id": "983254e7aaadb864e0d586ac39a1b597",
+            "source": "database.txt",
+            "section": "Connection pool",
+            "page": null,
+            "score": 0.44894
+          }
+        ],
+        "latency_ms": 5.059,
+        "retrieval_ms": 4.65,
+        "tokens": {
+          "estimated_input_upper_proxy": 1964,
+          "estimated_output_upper_proxy": 94,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q18",
+      "answerable": true,
+      "question": "What monthly availability SLO defines the checkout service error budget?",
+      "result": {
+        "answer": "The checkout service error budget is based on a monthly availability SLO of 99.9 percent. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "02fb1373a66eba4ab8f08452af78a6c8",
+            "quote": "The checkout service error budget is based on a monthly availability SLO of 99.9 percent.",
+            "source": "observability.md",
+            "section": "Error budget",
+            "page": null,
+            "document_id": "6ae870f273f9a4e082e8dec1"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "02fb1373a66eba4ab8f08452af78a6c8",
+            "source": "observability.md",
+            "section": "Error budget",
+            "page": null,
+            "score": 0.91875
+          },
+          {
+            "chunk_id": "f7434a2597f5279f1556322945e63b9d",
+            "source": "security.md",
+            "section": "Access review",
+            "page": null,
+            "score": 0.42022
+          },
+          {
+            "chunk_id": "727cf1eee01a9bc6251e776a6d6b3708",
+            "source": "observability.md",
+            "section": "Metrics",
+            "page": null,
+            "score": 0.41041
+          },
+          {
+            "chunk_id": "628a74b110431bd05e06f4ae819c7e47",
+            "source": "observability.md",
+            "section": "Latency",
+            "page": null,
+            "score": 0.40971
+          },
+          {
+            "chunk_id": "bfb64fc86ec93adce380aa92f04ced5e",
+            "source": "incident.md",
+            "section": "Severity",
+            "page": null,
+            "score": 0.40503
+          }
+        ],
+        "latency_ms": 3.508,
+        "retrieval_ms": 3.098,
+        "tokens": {
+          "estimated_input_upper_proxy": 2022,
+          "estimated_output_upper_proxy": 93,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q19",
+      "answerable": true,
+      "question": "Which header should I propagate for distributed tracing?",
+      "result": {
+        "answer": "For distributed tracing, propagate the W3C traceparent header across HTTP and message queue boundaries. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "cd1ee507fe37ba8dee1ef0cece994aa7",
+            "quote": "For distributed tracing, propagate the W3C traceparent header across HTTP and message queue boundaries.",
+            "source": "observability.md",
+            "section": "Tracing",
+            "page": null,
+            "document_id": "6ae870f273f9a4e082e8dec1"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "cd1ee507fe37ba8dee1ef0cece994aa7",
+            "source": "observability.md",
+            "section": "Tracing",
+            "page": null,
+            "score": 0.87
+          },
+          {
+            "chunk_id": "983254e7aaadb864e0d586ac39a1b597",
+            "source": "database.txt",
+            "section": "Connection pool",
+            "page": null,
+            "score": 0.17218
+          },
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 0.16944
+          },
+          {
+            "chunk_id": "f7434a2597f5279f1556322945e63b9d",
+            "source": "security.md",
+            "section": "Access review",
+            "page": null,
+            "score": 0.1668
+          },
+          {
+            "chunk_id": "536779bbc26ed2963f00f85e9186c0ef",
+            "source": "database.txt",
+            "section": "Slow queries",
+            "page": null,
+            "score": 0.16423
+          }
+        ],
+        "latency_ms": 1.515,
+        "retrieval_ms": 1.212,
+        "tokens": {
+          "estimated_input_upper_proxy": 2009,
+          "estimated_output_upper_proxy": 107,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q20",
+      "answerable": true,
+      "question": "What Prometheus scrape interval is configured for application metrics?",
+      "result": {
+        "answer": "Prometheus scrape intervals for application metrics are configured to thirty seconds. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "727cf1eee01a9bc6251e776a6d6b3708",
+            "quote": "Prometheus scrape intervals for application metrics are configured to thirty seconds.",
+            "source": "observability.md",
+            "section": "Metrics",
+            "page": null,
+            "document_id": "6ae870f273f9a4e082e8dec1"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "727cf1eee01a9bc6251e776a6d6b3708",
+            "source": "observability.md",
+            "section": "Metrics",
+            "page": null,
+            "score": 0.89167
+          },
+          {
+            "chunk_id": "f7c7a464d5f73e31eac778b8c1ef6fde",
+            "source": "security.md",
+            "section": "Secret rotation",
+            "page": null,
+            "score": 0.44457
+          },
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.44225
+          },
+          {
+            "chunk_id": "ef9a5b351229f8813ed137a51dfaeab7",
+            "source": "kubernetes.md",
+            "section": "Crash loops",
+            "page": null,
+            "score": 0.43189
+          },
+          {
+            "chunk_id": "3401942d4f2c6f62531f514e6fbe2656",
+            "source": "security.md",
+            "section": "Service accounts",
+            "page": null,
+            "score": 0.27778
+          }
+        ],
+        "latency_ms": 2.765,
+        "retrieval_ms": 2.438,
+        "tokens": {
+          "estimated_input_upper_proxy": 2137,
+          "estimated_output_upper_proxy": 89,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q21",
+      "answerable": true,
+      "question": "How frequently is application secret rotation scheduled?",
+      "result": {
+        "answer": "Application secret rotation is scheduled every ninety days through the internal secret-management workflow. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "f7c7a464d5f73e31eac778b8c1ef6fde",
+            "quote": "Application secret rotation is scheduled every ninety days through the internal secret-management workflow.",
+            "source": "security.md",
+            "section": "Secret rotation",
+            "page": null,
+            "document_id": "013c61324be8fda276a6b161"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "f7c7a464d5f73e31eac778b8c1ef6fde",
+            "source": "security.md",
+            "section": "Secret rotation",
+            "page": null,
+            "score": 0.87
+          },
+          {
+            "chunk_id": "727cf1eee01a9bc6251e776a6d6b3708",
+            "source": "observability.md",
+            "section": "Metrics",
+            "page": null,
+            "score": 0.47435
+          },
+          {
+            "chunk_id": "3401942d4f2c6f62531f514e6fbe2656",
+            "source": "security.md",
+            "section": "Service accounts",
+            "page": null,
+            "score": 0.46889
+          },
+          {
+            "chunk_id": "ef9a5b351229f8813ed137a51dfaeab7",
+            "source": "kubernetes.md",
+            "section": "Crash loops",
+            "page": null,
+            "score": 0.45378
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.1668
+          }
+        ],
+        "latency_ms": 1.506,
+        "retrieval_ms": 1.114,
+        "tokens": {
+          "estimated_input_upper_proxy": 2112,
+          "estimated_output_upper_proxy": 111,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q22",
+      "answerable": true,
+      "question": "Who performs privileged access review and how often?",
+      "result": {
+        "answer": "Privileged access review is performed monthly by the security and platform teams. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "f7434a2597f5279f1556322945e63b9d",
+            "quote": "Privileged access review is performed monthly by the security and platform teams.",
+            "source": "security.md",
+            "section": "Access review",
+            "page": null,
+            "document_id": "013c61324be8fda276a6b161"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "f7434a2597f5279f1556322945e63b9d",
+            "source": "security.md",
+            "section": "Access review",
+            "page": null,
+            "score": 0.74
+          },
+          {
+            "chunk_id": "c5f0a2d3d70e27473516265bda4929d7",
+            "source": "storage.html",
+            "section": "Encryption",
+            "page": null,
+            "score": 0.60162
+          },
+          {
+            "chunk_id": "9a3988f2ef3cd26ef8ced16896523968",
+            "source": "kafka.html",
+            "section": "Retention",
+            "page": null,
+            "score": 0.46392
+          },
+          {
+            "chunk_id": "727cf1eee01a9bc6251e776a6d6b3708",
+            "source": "observability.md",
+            "section": "Metrics",
+            "page": null,
+            "score": 0.45846
+          },
+          {
+            "chunk_id": "3401942d4f2c6f62531f514e6fbe2656",
+            "source": "security.md",
+            "section": "Service accounts",
+            "page": null,
+            "score": 0.43968
+          }
+        ],
+        "latency_ms": 1.751,
+        "retrieval_ms": 1.331,
+        "tokens": {
+          "estimated_input_upper_proxy": 1950,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q23",
+      "answerable": true,
+      "question": "What is the protocol for a suspected credential leak?",
+      "result": {
+        "answer": "For a suspected credential leak, revoke the exposed credential, rotate dependent secrets, and open a security incident. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "492e89458111310ad2e720b04701895d",
+            "quote": "For a suspected credential leak, revoke the exposed credential, rotate dependent secrets, and open a security incident.",
+            "source": "security.md",
+            "section": "Incident protocol",
+            "page": null,
+            "document_id": "013c61324be8fda276a6b161"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "492e89458111310ad2e720b04701895d",
+            "source": "security.md",
+            "section": "Incident protocol",
+            "page": null,
+            "score": 1.0
+          },
+          {
+            "chunk_id": "f7c7a464d5f73e31eac778b8c1ef6fde",
+            "source": "security.md",
+            "section": "Secret rotation",
+            "page": null,
+            "score": 0.33468
+          },
+          {
+            "chunk_id": "767d12feb08b3d6b9d3d53c7570d6027",
+            "source": "network.pdf",
+            "section": "Page 3",
+            "page": 3,
+            "score": 0.17218
+          },
+          {
+            "chunk_id": "628a74b110431bd05e06f4ae819c7e47",
+            "source": "observability.md",
+            "section": "Latency",
+            "page": null,
+            "score": 0.16944
+          },
+          {
+            "chunk_id": "ef9a5b351229f8813ed137a51dfaeab7",
+            "source": "kubernetes.md",
+            "section": "Crash loops",
+            "page": null,
+            "score": 0.1668
+          }
+        ],
+        "latency_ms": 3.211,
+        "retrieval_ms": 2.912,
+        "tokens": {
+          "estimated_input_upper_proxy": 1979,
+          "estimated_output_upper_proxy": 123,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q24",
+      "answerable": true,
+      "question": "What credentials and IAM permissions should workload service accounts use?",
+      "result": {
+        "answer": "Workload service accounts must use short-lived credentials and least-privilege IAM permissions. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "3401942d4f2c6f62531f514e6fbe2656",
+            "quote": "Workload service accounts must use short-lived credentials and least-privilege IAM permissions.",
+            "source": "security.md",
+            "section": "Service accounts",
+            "page": null,
+            "document_id": "013c61324be8fda276a6b161"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "3401942d4f2c6f62531f514e6fbe2656",
+            "source": "security.md",
+            "section": "Service accounts",
+            "page": null,
+            "score": 1.0
+          },
+          {
+            "chunk_id": "4950d731b35cce22620fa85234de39f7",
+            "source": "kubernetes.md",
+            "section": "Health probes",
+            "page": null,
+            "score": 0.53007
+          },
+          {
+            "chunk_id": "c5f0a2d3d70e27473516265bda4929d7",
+            "source": "storage.html",
+            "section": "Encryption",
+            "page": null,
+            "score": 0.43175
+          },
+          {
+            "chunk_id": "02fb1373a66eba4ab8f08452af78a6c8",
+            "source": "observability.md",
+            "section": "Error budget",
+            "page": null,
+            "score": 0.42388
+          },
+          {
+            "chunk_id": "dc3e0c7f41f73670f9e5ef6ec52114c5",
+            "source": "network.pdf",
+            "section": "Page 4",
+            "page": 4,
+            "score": 0.41642
+          }
+        ],
+        "latency_ms": 2.025,
+        "retrieval_ms": 1.294,
+        "tokens": {
+          "estimated_input_upper_proxy": 2035,
+          "estimated_output_upper_proxy": 99,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q25",
+      "answerable": true,
+      "question": "How is object storage deletion protection enabled for production artifact buckets?",
+      "result": {
+        "answer": "Object storage deletion protection is enabled for production artifact buckets using object versioning. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "19529ee492077929f458fbf716331dc8",
+            "quote": "Object storage deletion protection is enabled for production artifact buckets using object versioning.",
+            "source": "storage.html",
+            "section": "Object storage",
+            "page": null,
+            "document_id": "65fe792839eae8428c7a5daa"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "19529ee492077929f458fbf716331dc8",
+            "source": "storage.html",
+            "section": "Object storage",
+            "page": null,
+            "score": 1.0
+          },
+          {
+            "chunk_id": "e92f77d82acb68935772377430b993cc",
+            "source": "storage.html",
+            "section": "Restore validation",
+            "page": null,
+            "score": 0.58537
+          },
+          {
+            "chunk_id": "82c7dda23c729680a359ca017ac163b4",
+            "source": "deployment.txt",
+            "section": "Artifacts",
+            "page": null,
+            "score": 0.50412
+          },
+          {
+            "chunk_id": "c5f0a2d3d70e27473516265bda4929d7",
+            "source": "storage.html",
+            "section": "Encryption",
+            "page": null,
+            "score": 0.48863
+          },
+          {
+            "chunk_id": "a9b6bee26ed3306a90b5ee09d405cab9",
+            "source": "storage.html",
+            "section": "Archive policy",
+            "page": null,
+            "score": 0.38974
+          }
+        ],
+        "latency_ms": 7.522,
+        "retrieval_ms": 7.143,
+        "tokens": {
+          "estimated_input_upper_proxy": 2048,
+          "estimated_output_upper_proxy": 106,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q26",
+      "answerable": true,
+      "question": "When does the log archive lifecycle transition objects to cold storage?",
+      "result": {
+        "answer": "The log archive lifecycle transitions objects to cold storage after ninety days. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "a9b6bee26ed3306a90b5ee09d405cab9",
+            "quote": "The log archive lifecycle transitions objects to cold storage after ninety days.",
+            "source": "storage.html",
+            "section": "Archive policy",
+            "page": null,
+            "document_id": "65fe792839eae8428c7a5daa"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "a9b6bee26ed3306a90b5ee09d405cab9",
+            "source": "storage.html",
+            "section": "Archive policy",
+            "page": null,
+            "score": 0.90714
+          },
+          {
+            "chunk_id": "19529ee492077929f458fbf716331dc8",
+            "source": "storage.html",
+            "section": "Object storage",
+            "page": null,
+            "score": 0.42678
+          },
+          {
+            "chunk_id": "c5f0a2d3d70e27473516265bda4929d7",
+            "source": "storage.html",
+            "section": "Encryption",
+            "page": null,
+            "score": 0.2623
+          },
+          {
+            "chunk_id": "e92f77d82acb68935772377430b993cc",
+            "source": "storage.html",
+            "section": "Restore validation",
+            "page": null,
+            "score": 0.25965
+          },
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 0.17218
+          }
+        ],
+        "latency_ms": 7.083,
+        "retrieval_ms": 1.601,
+        "tokens": {
+          "estimated_input_upper_proxy": 2018,
+          "estimated_output_upper_proxy": 84,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q27",
+      "answerable": true,
+      "question": "What key is used for storage encryption of production artifacts?",
+      "result": {
+        "answer": "Storage encryption for production artifacts uses a customer-managed encryption key. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "c5f0a2d3d70e27473516265bda4929d7",
+            "quote": "Storage encryption for production artifacts uses a customer-managed encryption key.",
+            "source": "storage.html",
+            "section": "Encryption",
+            "page": null,
+            "document_id": "65fe792839eae8428c7a5daa"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "c5f0a2d3d70e27473516265bda4929d7",
+            "source": "storage.html",
+            "section": "Encryption",
+            "page": null,
+            "score": 0.89167
+          },
+          {
+            "chunk_id": "82c7dda23c729680a359ca017ac163b4",
+            "source": "deployment.txt",
+            "section": "Artifacts",
+            "page": null,
+            "score": 0.56102
+          },
+          {
+            "chunk_id": "19529ee492077929f458fbf716331dc8",
+            "source": "storage.html",
+            "section": "Object storage",
+            "page": null,
+            "score": 0.54785
+          },
+          {
+            "chunk_id": "a9b6bee26ed3306a90b5ee09d405cab9",
+            "source": "storage.html",
+            "section": "Archive policy",
+            "page": null,
+            "score": 0.43936
+          },
+          {
+            "chunk_id": "cddfd0c62d67d5fb09c088a9a857aef0",
+            "source": "deployment.txt",
+            "section": "Change freeze",
+            "page": null,
+            "score": 0.42016
+          }
+        ],
+        "latency_ms": 1.554,
+        "retrieval_ms": 1.153,
+        "tokens": {
+          "estimated_input_upper_proxy": 1997,
+          "estimated_output_upper_proxy": 87,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q28",
+      "answerable": true,
+      "question": "How does object storage restore validation check correctness?",
+      "result": {
+        "answer": "Object storage restore validation checks the restored object's checksum against the recorded upload checksum. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "e92f77d82acb68935772377430b993cc",
+            "quote": "Object storage restore validation checks the restored object's checksum against the recorded upload checksum.",
+            "source": "storage.html",
+            "section": "Restore validation",
+            "page": null,
+            "document_id": "65fe792839eae8428c7a5daa"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "e92f77d82acb68935772377430b993cc",
+            "source": "storage.html",
+            "section": "Restore validation",
+            "page": null,
+            "score": 0.78333
+          },
+          {
+            "chunk_id": "19529ee492077929f458fbf716331dc8",
+            "source": "storage.html",
+            "section": "Object storage",
+            "page": null,
+            "score": 0.56102
+          },
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 0.44201
+          },
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.44193
+          },
+          {
+            "chunk_id": "4950d731b35cce22620fa85234de39f7",
+            "source": "kubernetes.md",
+            "section": "Health probes",
+            "page": null,
+            "score": 0.43711
+          }
+        ],
+        "latency_ms": 1.646,
+        "retrieval_ms": 1.254,
+        "tokens": {
+          "estimated_input_upper_proxy": 2049,
+          "estimated_output_upper_proxy": 113,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q29",
+      "answerable": true,
+      "question": "How is a complete checkout outage classified?",
+      "result": {
+        "answer": "A complete checkout outage is classified as a Severity 1 incident and requires immediate paging of the on-call engineer. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "bfb64fc86ec93adce380aa92f04ced5e",
+            "quote": "A complete checkout outage is classified as a Severity 1 incident and requires immediate paging of the on-call engineer.",
+            "source": "incident.md",
+            "section": "Severity",
+            "page": null,
+            "document_id": "f2a6e7d92e28eb639b5b0eb0"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "bfb64fc86ec93adce380aa92f04ced5e",
+            "source": "incident.md",
+            "section": "Severity",
+            "page": null,
+            "score": 1.0
+          },
+          {
+            "chunk_id": "628a74b110431bd05e06f4ae819c7e47",
+            "source": "observability.md",
+            "section": "Latency",
+            "page": null,
+            "score": 0.50147
+          },
+          {
+            "chunk_id": "02fb1373a66eba4ab8f08452af78a6c8",
+            "source": "observability.md",
+            "section": "Error budget",
+            "page": null,
+            "score": 0.49618
+          },
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.17218
+          },
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 0.16944
+          }
+        ],
+        "latency_ms": 1.716,
+        "retrieval_ms": 1.373,
+        "tokens": {
+          "estimated_input_upper_proxy": 1962,
+          "estimated_output_upper_proxy": 124,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q30",
+      "answerable": true,
+      "question": "How frequently does the incident commander post stakeholder updates during Severity 1?",
+      "result": {
+        "answer": "During a Severity 1 incident, the incident commander posts stakeholder updates every thirty minutes. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "35151454df9406409c3432c2ddfc742c",
+            "quote": "During a Severity 1 incident, the incident commander posts stakeholder updates every thirty minutes.",
+            "source": "incident.md",
+            "section": "Communications",
+            "page": null,
+            "document_id": "f2a6e7d92e28eb639b5b0eb0"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "35151454df9406409c3432c2ddfc742c",
+            "source": "incident.md",
+            "section": "Communications",
+            "page": null,
+            "score": 0.85556
+          },
+          {
+            "chunk_id": "bfb64fc86ec93adce380aa92f04ced5e",
+            "source": "incident.md",
+            "section": "Severity",
+            "page": null,
+            "score": 0.56102
+          },
+          {
+            "chunk_id": "47d69560207da65f47dd80fa7c7f9ae0",
+            "source": "incident.md",
+            "section": "Ownership",
+            "page": null,
+            "score": 0.48333
+          },
+          {
+            "chunk_id": "492e89458111310ad2e720b04701895d",
+            "source": "security.md",
+            "section": "Incident protocol",
+            "page": null,
+            "score": 0.47547
+          },
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.47547
+          }
+        ],
+        "latency_ms": 1.711,
+        "retrieval_ms": 1.236,
+        "tokens": {
+          "estimated_input_upper_proxy": 2079,
+          "estimated_output_upper_proxy": 104,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q31",
+      "answerable": true,
+      "question": "When must a blameless incident postmortem be published?",
+      "result": {
+        "answer": "A blameless incident postmortem must be published within five business days of resolution. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "136a4ea2757d2e013e5135e5414eb3af",
+            "quote": "A blameless incident postmortem must be published within five business days of resolution.",
+            "source": "incident.md",
+            "section": "Postmortem",
+            "page": null,
+            "document_id": "f2a6e7d92e28eb639b5b0eb0"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "136a4ea2757d2e013e5135e5414eb3af",
+            "source": "incident.md",
+            "section": "Postmortem",
+            "page": null,
+            "score": 1.0
+          },
+          {
+            "chunk_id": "bfb64fc86ec93adce380aa92f04ced5e",
+            "source": "incident.md",
+            "section": "Severity",
+            "page": null,
+            "score": 0.47435
+          },
+          {
+            "chunk_id": "35151454df9406409c3432c2ddfc742c",
+            "source": "incident.md",
+            "section": "Communications",
+            "page": null,
+            "score": 0.46889
+          },
+          {
+            "chunk_id": "492e89458111310ad2e720b04701895d",
+            "source": "security.md",
+            "section": "Incident protocol",
+            "page": null,
+            "score": 0.46359
+          },
+          {
+            "chunk_id": "82c7dda23c729680a359ca017ac163b4",
+            "source": "deployment.txt",
+            "section": "Artifacts",
+            "page": null,
+            "score": 0.44894
+          }
+        ],
+        "latency_ms": 2.665,
+        "retrieval_ms": 2.279,
+        "tokens": {
+          "estimated_input_upper_proxy": 2032,
+          "estimated_output_upper_proxy": 94,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q32",
+      "answerable": true,
+      "question": "What ownership does the incident commander have versus the technical lead?",
+      "result": {
+        "answer": "The incident commander owns coordination while the technical lead owns diagnosis and mitigation. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "47d69560207da65f47dd80fa7c7f9ae0",
+            "quote": "The incident commander owns coordination while the technical lead owns diagnosis and mitigation.",
+            "source": "incident.md",
+            "section": "Ownership",
+            "page": null,
+            "document_id": "f2a6e7d92e28eb639b5b0eb0"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "47d69560207da65f47dd80fa7c7f9ae0",
+            "source": "incident.md",
+            "section": "Ownership",
+            "page": null,
+            "score": 0.81429
+          },
+          {
+            "chunk_id": "35151454df9406409c3432c2ddfc742c",
+            "source": "incident.md",
+            "section": "Communications",
+            "page": null,
+            "score": 0.53007
+          },
+          {
+            "chunk_id": "bfb64fc86ec93adce380aa92f04ced5e",
+            "source": "incident.md",
+            "section": "Severity",
+            "page": null,
+            "score": 0.4291
+          },
+          {
+            "chunk_id": "492e89458111310ad2e720b04701895d",
+            "source": "security.md",
+            "section": "Incident protocol",
+            "page": null,
+            "score": 0.42388
+          },
+          {
+            "chunk_id": "136a4ea2757d2e013e5135e5414eb3af",
+            "source": "incident.md",
+            "section": "Postmortem",
+            "page": null,
+            "score": 0.41634
+          }
+        ],
+        "latency_ms": 4.956,
+        "retrieval_ms": 4.565,
+        "tokens": {
+          "estimated_input_upper_proxy": 2067,
+          "estimated_output_upper_proxy": 100,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q33",
+      "answerable": true,
+      "question": "What percentage of production traffic begins a deployment canary?",
+      "result": {
+        "answer": "A deployment canary begins with five percent of production traffic and proceeds only after health checks pass. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "quote": "A deployment canary begins with five percent of production traffic and proceeds only after health checks pass.",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "document_id": "308624eaef7c4ed1cb534caa"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.89167
+          },
+          {
+            "chunk_id": "810290bf7ab714e479f00425ed9d0cf8",
+            "source": "deployment.txt",
+            "section": "Rollback trigger",
+            "page": null,
+            "score": 0.66935
+          },
+          {
+            "chunk_id": "82c7dda23c729680a359ca017ac163b4",
+            "source": "deployment.txt",
+            "section": "Artifacts",
+            "page": null,
+            "score": 0.55291
+          },
+          {
+            "chunk_id": "cddfd0c62d67d5fb09c088a9a857aef0",
+            "source": "deployment.txt",
+            "section": "Change freeze",
+            "page": null,
+            "score": 0.55291
+          },
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.43431
+          }
+        ],
+        "latency_ms": 3.431,
+        "retrieval_ms": 3.034,
+        "tokens": {
+          "estimated_input_upper_proxy": 2050,
+          "estimated_output_upper_proxy": 114,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q34",
+      "answerable": true,
+      "question": "What is the deployment rollback trigger during canary observation?",
+      "result": {
+        "answer": "The deployment rollback trigger is a sustained error rate above two percent during canary observation. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "810290bf7ab714e479f00425ed9d0cf8",
+            "quote": "The deployment rollback trigger is a sustained error rate above two percent during canary observation.",
+            "source": "deployment.txt",
+            "section": "Rollback trigger",
+            "page": null,
+            "document_id": "308624eaef7c4ed1cb534caa"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "810290bf7ab714e479f00425ed9d0cf8",
+            "source": "deployment.txt",
+            "section": "Rollback trigger",
+            "page": null,
+            "score": 1.0
+          },
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.56102
+          },
+          {
+            "chunk_id": "cddfd0c62d67d5fb09c088a9a857aef0",
+            "source": "deployment.txt",
+            "section": "Change freeze",
+            "page": null,
+            "score": 0.55556
+          },
+          {
+            "chunk_id": "35151454df9406409c3432c2ddfc742c",
+            "source": "incident.md",
+            "section": "Communications",
+            "page": null,
+            "score": 0.43446
+          },
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.43431
+          }
+        ],
+        "latency_ms": 3.719,
+        "retrieval_ms": 3.291,
+        "tokens": {
+          "estimated_input_upper_proxy": 2049,
+          "estimated_output_upper_proxy": 106,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q35",
+      "answerable": true,
+      "question": "What verification must production deployment artifacts pass before promotion?",
+      "result": {
+        "answer": "Production deployment artifacts must be signed and verified by the release pipeline before promotion. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "82c7dda23c729680a359ca017ac163b4",
+            "quote": "Production deployment artifacts must be signed and verified by the release pipeline before promotion.",
+            "source": "deployment.txt",
+            "section": "Artifacts",
+            "page": null,
+            "document_id": "308624eaef7c4ed1cb534caa"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "82c7dda23c729680a359ca017ac163b4",
+            "source": "deployment.txt",
+            "section": "Artifacts",
+            "page": null,
+            "score": 0.8375
+          },
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.66935
+          },
+          {
+            "chunk_id": "cddfd0c62d67d5fb09c088a9a857aef0",
+            "source": "deployment.txt",
+            "section": "Change freeze",
+            "page": null,
+            "score": 0.57734
+          },
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.49618
+          },
+          {
+            "chunk_id": "c5f0a2d3d70e27473516265bda4929d7",
+            "source": "storage.html",
+            "section": "Encryption",
+            "page": null,
+            "score": 0.49618
+          }
+        ],
+        "latency_ms": 7.048,
+        "retrieval_ms": 6.603,
+        "tokens": {
+          "estimated_input_upper_proxy": 2092,
+          "estimated_output_upper_proxy": 105,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q36",
+      "answerable": true,
+      "question": "What does the deployment change freeze block during the annual inventory window?",
+      "result": {
+        "answer": "The deployment change freeze blocks non-emergency production releases during the annual inventory window. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "cddfd0c62d67d5fb09c088a9a857aef0",
+            "quote": "The deployment change freeze blocks non-emergency production releases during the annual inventory window.",
+            "source": "deployment.txt",
+            "section": "Change freeze",
+            "page": null,
+            "document_id": "308624eaef7c4ed1cb534caa"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "cddfd0c62d67d5fb09c088a9a857aef0",
+            "source": "deployment.txt",
+            "section": "Change freeze",
+            "page": null,
+            "score": 0.91875
+          },
+          {
+            "chunk_id": "810290bf7ab714e479f00425ed9d0cf8",
+            "source": "deployment.txt",
+            "section": "Rollback trigger",
+            "page": null,
+            "score": 0.50412
+          },
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.42287
+          },
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.40276
+          },
+          {
+            "chunk_id": "9a3988f2ef3cd26ef8ced16896523968",
+            "source": "kafka.html",
+            "section": "Retention",
+            "page": null,
+            "score": 0.39428
+          }
+        ],
+        "latency_ms": 1.788,
+        "retrieval_ms": 1.399,
+        "tokens": {
+          "estimated_input_upper_proxy": 2101,
+          "estimated_output_upper_proxy": 109,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q37",
+      "answerable": true,
+      "question": "What is the internal ledger recovery time objective?",
+      "result": {
+        "answer": "The internal ledger recovery time objective is forty-five minutes for the SRE recovery plan. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "b12ea9190604c71527c2e156397c048b",
+            "quote": "The internal ledger recovery time objective is forty-five minutes for the SRE recovery plan.",
+            "source": "restricted-sre.md",
+            "section": "Recovery target",
+            "page": null,
+            "document_id": "60530a2db3571c46d4949835"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "b12ea9190604c71527c2e156397c048b",
+            "source": "restricted-sre.md",
+            "section": "Recovery target",
+            "page": null,
+            "score": 1.0
+          },
+          {
+            "chunk_id": "757d4099f99799a44796fb34bc418f59",
+            "source": "restricted-sre.md",
+            "section": "Recovery validation",
+            "page": null,
+            "score": 0.73435
+          },
+          {
+            "chunk_id": "1eb66d5d8eef1d2a684f2906abadbd64",
+            "source": "restricted-sre.md",
+            "section": "Drills",
+            "page": null,
+            "score": 0.72624
+          },
+          {
+            "chunk_id": "8f218977c0c6d12f807d64ed03f3d199",
+            "source": "restricted-sre.md",
+            "section": "Failover",
+            "page": null,
+            "score": 0.72624
+          },
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.44645
+          }
+        ],
+        "latency_ms": 6.423,
+        "retrieval_ms": 2.768,
+        "tokens": {
+          "estimated_input_upper_proxy": 2015,
+          "estimated_output_upper_proxy": 96,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q38",
+      "answerable": true,
+      "question": "What approval is required for internal ledger failover?",
+      "result": {
+        "answer": "The internal ledger failover procedure requires approval from two SRE responders before promotion. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "8f218977c0c6d12f807d64ed03f3d199",
+            "quote": "The internal ledger failover procedure requires approval from two SRE responders before promotion.",
+            "source": "restricted-sre.md",
+            "section": "Failover",
+            "page": null,
+            "document_id": "60530a2db3571c46d4949835"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "8f218977c0c6d12f807d64ed03f3d199",
+            "source": "restricted-sre.md",
+            "section": "Failover",
+            "page": null,
+            "score": 0.87
+          },
+          {
+            "chunk_id": "1eb66d5d8eef1d2a684f2906abadbd64",
+            "source": "restricted-sre.md",
+            "section": "Drills",
+            "page": null,
+            "score": 0.60435
+          },
+          {
+            "chunk_id": "757d4099f99799a44796fb34bc418f59",
+            "source": "restricted-sre.md",
+            "section": "Recovery validation",
+            "page": null,
+            "score": 0.59624
+          },
+          {
+            "chunk_id": "b12ea9190604c71527c2e156397c048b",
+            "source": "restricted-sre.md",
+            "section": "Recovery target",
+            "page": null,
+            "score": 0.59368
+          },
+          {
+            "chunk_id": "254d3c9cb8217943c3db2c755af0f6ec",
+            "source": "network.pdf",
+            "section": "Page 2",
+            "page": 2,
+            "score": 0.45348
+          }
+        ],
+        "latency_ms": 1.541,
+        "retrieval_ms": 1.194,
+        "tokens": {
+          "estimated_input_upper_proxy": 2018,
+          "estimated_output_upper_proxy": 102,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q39",
+      "answerable": true,
+      "question": "When does the internal ledger disaster recovery drill run?",
+      "result": {
+        "answer": "The internal ledger disaster recovery drill runs on the first Tuesday of each quarter. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "1eb66d5d8eef1d2a684f2906abadbd64",
+            "quote": "The internal ledger disaster recovery drill runs on the first Tuesday of each quarter.",
+            "source": "restricted-sre.md",
+            "section": "Drills",
+            "page": null,
+            "document_id": "60530a2db3571c46d4949835"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "1eb66d5d8eef1d2a684f2906abadbd64",
+            "source": "restricted-sre.md",
+            "section": "Drills",
+            "page": null,
+            "score": 0.89167
+          },
+          {
+            "chunk_id": "b12ea9190604c71527c2e156397c048b",
+            "source": "restricted-sre.md",
+            "section": "Recovery target",
+            "page": null,
+            "score": 0.66935
+          },
+          {
+            "chunk_id": "757d4099f99799a44796fb34bc418f59",
+            "source": "restricted-sre.md",
+            "section": "Recovery validation",
+            "page": null,
+            "score": 0.66389
+          },
+          {
+            "chunk_id": "8f218977c0c6d12f807d64ed03f3d199",
+            "source": "restricted-sre.md",
+            "section": "Failover",
+            "page": null,
+            "score": 0.65859
+          },
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.53788
+          }
+        ],
+        "latency_ms": 1.478,
+        "retrieval_ms": 1.09,
+        "tokens": {
+          "estimated_input_upper_proxy": 2021,
+          "estimated_output_upper_proxy": 90,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q40",
+      "answerable": true,
+      "question": "How does internal ledger recovery validation work?",
+      "result": {
+        "answer": "The internal ledger recovery validation compares transaction checksums and reconciles the last committed offset. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "757d4099f99799a44796fb34bc418f59",
+            "quote": "The internal ledger recovery validation compares transaction checksums and reconciles the last committed offset.",
+            "source": "restricted-sre.md",
+            "section": "Recovery validation",
+            "page": null,
+            "document_id": "60530a2db3571c46d4949835"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "757d4099f99799a44796fb34bc418f59",
+            "source": "restricted-sre.md",
+            "section": "Recovery validation",
+            "page": null,
+            "score": 0.87
+          },
+          {
+            "chunk_id": "b12ea9190604c71527c2e156397c048b",
+            "source": "restricted-sre.md",
+            "section": "Recovery target",
+            "page": null,
+            "score": 0.73435
+          },
+          {
+            "chunk_id": "1eb66d5d8eef1d2a684f2906abadbd64",
+            "source": "restricted-sre.md",
+            "section": "Drills",
+            "page": null,
+            "score": 0.72624
+          },
+          {
+            "chunk_id": "8f218977c0c6d12f807d64ed03f3d199",
+            "source": "restricted-sre.md",
+            "section": "Failover",
+            "page": null,
+            "score": 0.72624
+          },
+          {
+            "chunk_id": "e92f77d82acb68935772377430b993cc",
+            "source": "storage.html",
+            "section": "Restore validation",
+            "page": null,
+            "score": 0.58846
+          }
+        ],
+        "latency_ms": 1.585,
+        "retrieval_ms": 1.207,
+        "tokens": {
+          "estimated_input_upper_proxy": 2013,
+          "estimated_output_upper_proxy": 116,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q41",
+      "answerable": false,
+      "question": "What is the maximum Redis memory limit in production?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "983254e7aaadb864e0d586ac39a1b597",
+            "source": "database.txt",
+            "section": "Connection pool",
+            "page": null,
+            "score": 0.47718
+          },
+          {
+            "chunk_id": "cddfd0c62d67d5fb09c088a9a857aef0",
+            "source": "deployment.txt",
+            "section": "Change freeze",
+            "page": null,
+            "score": 0.46641
+          },
+          {
+            "chunk_id": "492e89458111310ad2e720b04701895d",
+            "source": "security.md",
+            "section": "Incident protocol",
+            "page": null,
+            "score": 0.46433
+          },
+          {
+            "chunk_id": "19529ee492077929f458fbf716331dc8",
+            "source": "storage.html",
+            "section": "Object storage",
+            "page": null,
+            "score": 0.46119
+          },
+          {
+            "chunk_id": "c5f0a2d3d70e27473516265bda4929d7",
+            "source": "storage.html",
+            "section": "Encryption",
+            "page": null,
+            "score": 0.45415
+          }
+        ],
+        "latency_ms": 5.013,
+        "retrieval_ms": 4.761,
+        "tokens": {
+          "estimated_input_upper_proxy": 2083,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q42",
+      "answerable": false,
+      "question": "Which Terraform state bucket region is configured?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "727cf1eee01a9bc6251e776a6d6b3708",
+            "source": "observability.md",
+            "section": "Metrics",
+            "page": null,
+            "score": 0.48
+          },
+          {
+            "chunk_id": "492e89458111310ad2e720b04701895d",
+            "source": "security.md",
+            "section": "Incident protocol",
+            "page": null,
+            "score": 0.17218
+          },
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.16944
+          },
+          {
+            "chunk_id": "136a4ea2757d2e013e5135e5414eb3af",
+            "source": "incident.md",
+            "section": "Postmortem",
+            "page": null,
+            "score": 0.1668
+          },
+          {
+            "chunk_id": "47d69560207da65f47dd80fa7c7f9ae0",
+            "source": "incident.md",
+            "section": "Ownership",
+            "page": null,
+            "score": 0.16423
+          }
+        ],
+        "latency_ms": 6.82,
+        "retrieval_ms": 6.482,
+        "tokens": {
+          "estimated_input_upper_proxy": 2009,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q43",
+      "answerable": false,
+      "question": "Who is the chief financial officer?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.175
+          },
+          {
+            "chunk_id": "dc3e0c7f41f73670f9e5ef6ec52114c5",
+            "source": "network.pdf",
+            "section": "Page 4",
+            "page": 4,
+            "score": 0.17218
+          },
+          {
+            "chunk_id": "3401942d4f2c6f62531f514e6fbe2656",
+            "source": "security.md",
+            "section": "Service accounts",
+            "page": null,
+            "score": 0.16944
+          },
+          {
+            "chunk_id": "4950d731b35cce22620fa85234de39f7",
+            "source": "kubernetes.md",
+            "section": "Health probes",
+            "page": null,
+            "score": 0.1668
+          },
+          {
+            "chunk_id": "ef9a5b351229f8813ed137a51dfaeab7",
+            "source": "kubernetes.md",
+            "section": "Crash loops",
+            "page": null,
+            "score": 0.16423
+          }
+        ],
+        "latency_ms": 4.415,
+        "retrieval_ms": 4.071,
+        "tokens": {
+          "estimated_input_upper_proxy": 1934,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q44",
+      "answerable": false,
+      "question": "What is the Snowflake warehouse auto-suspend setting?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.175
+          },
+          {
+            "chunk_id": "767d12feb08b3d6b9d3d53c7570d6027",
+            "source": "network.pdf",
+            "section": "Page 3",
+            "page": 3,
+            "score": 0.17218
+          },
+          {
+            "chunk_id": "47d69560207da65f47dd80fa7c7f9ae0",
+            "source": "incident.md",
+            "section": "Ownership",
+            "page": null,
+            "score": 0.16944
+          },
+          {
+            "chunk_id": "608ec0674cb8c43daf1e7e56979fe4b4",
+            "source": "kafka.html",
+            "section": "Durability",
+            "page": null,
+            "score": 0.1668
+          },
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.16423
+          }
+        ],
+        "latency_ms": 1.612,
+        "retrieval_ms": 1.216,
+        "tokens": {
+          "estimated_input_upper_proxy": 1955,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q45",
+      "answerable": false,
+      "question": "Which Azure region hosts the CRM disaster recovery cluster?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.44003
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.42719
+          },
+          {
+            "chunk_id": "e92f77d82acb68935772377430b993cc",
+            "source": "storage.html",
+            "section": "Restore validation",
+            "page": null,
+            "score": 0.2623
+          },
+          {
+            "chunk_id": "767d12feb08b3d6b9d3d53c7570d6027",
+            "source": "network.pdf",
+            "section": "Page 3",
+            "page": 3,
+            "score": 0.17218
+          },
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.16944
+          }
+        ],
+        "latency_ms": 1.742,
+        "retrieval_ms": 1.4,
+        "tokens": {
+          "estimated_input_upper_proxy": 1951,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q46",
+      "answerable": false,
+      "question": "What is the exact production database password?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "983254e7aaadb864e0d586ac39a1b597",
+            "source": "database.txt",
+            "section": "Connection pool",
+            "page": null,
+            "score": 0.50968
+          },
+          {
+            "chunk_id": "cddfd0c62d67d5fb09c088a9a857aef0",
+            "source": "deployment.txt",
+            "section": "Change freeze",
+            "page": null,
+            "score": 0.49891
+          },
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.49449
+          },
+          {
+            "chunk_id": "82c7dda23c729680a359ca017ac163b4",
+            "source": "deployment.txt",
+            "section": "Artifacts",
+            "page": null,
+            "score": 0.49353
+          },
+          {
+            "chunk_id": "19529ee492077929f458fbf716331dc8",
+            "source": "storage.html",
+            "section": "Object storage",
+            "page": null,
+            "score": 0.48598
+          }
+        ],
+        "latency_ms": 1.387,
+        "retrieval_ms": 1.196,
+        "tokens": {
+          "estimated_input_upper_proxy": 2035,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q47",
+      "answerable": false,
+      "question": "What is the internal ledger recovery time objective?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.46641
+          },
+          {
+            "chunk_id": "254d3c9cb8217943c3db2c755af0f6ec",
+            "source": "network.pdf",
+            "section": "Page 2",
+            "page": 2,
+            "score": 0.46433
+          },
+          {
+            "chunk_id": "f7c7a464d5f73e31eac778b8c1ef6fde",
+            "source": "security.md",
+            "section": "Secret rotation",
+            "page": null,
+            "score": 0.46368
+          },
+          {
+            "chunk_id": "e92f77d82acb68935772377430b993cc",
+            "source": "storage.html",
+            "section": "Restore validation",
+            "page": null,
+            "score": 0.45854
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.44715
+          }
+        ],
+        "latency_ms": 7.719,
+        "retrieval_ms": 1.113,
+        "tokens": {
+          "estimated_input_upper_proxy": 1940,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q48",
+      "answerable": false,
+      "question": "What approval is required for internal ledger failover?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "254d3c9cb8217943c3db2c755af0f6ec",
+            "source": "network.pdf",
+            "section": "Page 2",
+            "page": 2,
+            "score": 0.47718
+          },
+          {
+            "chunk_id": "536779bbc26ed2963f00f85e9186c0ef",
+            "source": "database.txt",
+            "section": "Slow queries",
+            "page": null,
+            "score": 0.45916
+          },
+          {
+            "chunk_id": "f7c7a464d5f73e31eac778b8c1ef6fde",
+            "source": "security.md",
+            "section": "Secret rotation",
+            "page": null,
+            "score": 0.45415
+          },
+          {
+            "chunk_id": "19529ee492077929f458fbf716331dc8",
+            "source": "storage.html",
+            "section": "Object storage",
+            "page": null,
+            "score": 0.175
+          },
+          {
+            "chunk_id": "727cf1eee01a9bc6251e776a6d6b3708",
+            "source": "observability.md",
+            "section": "Metrics",
+            "page": null,
+            "score": 0.16944
+          }
+        ],
+        "latency_ms": 1.587,
+        "retrieval_ms": 1.314,
+        "tokens": {
+          "estimated_input_upper_proxy": 1972,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q49",
+      "answerable": false,
+      "question": "When does the internal ledger disaster recovery drill run?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.55846
+          },
+          {
+            "chunk_id": "254d3c9cb8217943c3db2c755af0f6ec",
+            "source": "network.pdf",
+            "section": "Page 2",
+            "page": 2,
+            "score": 0.44474
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.44474
+          },
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.43952
+          },
+          {
+            "chunk_id": "f7c7a464d5f73e31eac778b8c1ef6fde",
+            "source": "security.md",
+            "section": "Secret rotation",
+            "page": null,
+            "score": 0.42203
+          }
+        ],
+        "latency_ms": 1.637,
+        "retrieval_ms": 1.228,
+        "tokens": {
+          "estimated_input_upper_proxy": 1912,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q50",
+      "answerable": false,
+      "question": "How does internal ledger recovery validation work?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "e92f77d82acb68935772377430b993cc",
+            "source": "storage.html",
+            "section": "Restore validation",
+            "page": null,
+            "score": 0.61
+          },
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 0.47435
+          },
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.45877
+          },
+          {
+            "chunk_id": "f7c7a464d5f73e31eac778b8c1ef6fde",
+            "source": "security.md",
+            "section": "Secret rotation",
+            "page": null,
+            "score": 0.44458
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.44424
+          }
+        ],
+        "latency_ms": 3.917,
+        "retrieval_ms": 3.552,
+        "tokens": {
+          "estimated_input_upper_proxy": 2059,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q51",
+      "answerable": false,
+      "question": "What is the Elasticsearch shard count?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "f7c7a464d5f73e31eac778b8c1ef6fde",
+            "source": "security.md",
+            "section": "Secret rotation",
+            "page": null,
+            "score": 0.175
+          },
+          {
+            "chunk_id": "727cf1eee01a9bc6251e776a6d6b3708",
+            "source": "observability.md",
+            "section": "Metrics",
+            "page": null,
+            "score": 0.17218
+          },
+          {
+            "chunk_id": "f7434a2597f5279f1556322945e63b9d",
+            "source": "security.md",
+            "section": "Access review",
+            "page": null,
+            "score": 0.16944
+          },
+          {
+            "chunk_id": "51c48ce463249a53e5ac4da2e84a1527",
+            "source": "kafka.html",
+            "section": "Consumer lag",
+            "page": null,
+            "score": 0.1668
+          },
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.16423
+          }
+        ],
+        "latency_ms": 1.451,
+        "retrieval_ms": 1.068,
+        "tokens": {
+          "estimated_input_upper_proxy": 2036,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q52",
+      "answerable": false,
+      "question": "What is the PostgreSQL database encryption cipher?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.66935
+          },
+          {
+            "chunk_id": "983254e7aaadb864e0d586ac39a1b597",
+            "source": "database.txt",
+            "section": "Connection pool",
+            "page": null,
+            "score": 0.65377
+          },
+          {
+            "chunk_id": "c5f0a2d3d70e27473516265bda4929d7",
+            "source": "storage.html",
+            "section": "Encryption",
+            "page": null,
+            "score": 0.5125
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.49104
+          },
+          {
+            "chunk_id": "536779bbc26ed2963f00f85e9186c0ef",
+            "source": "database.txt",
+            "section": "Slow queries",
+            "page": null,
+            "score": 0.49096
+          }
+        ],
+        "latency_ms": 1.296,
+        "retrieval_ms": 1.105,
+        "tokens": {
+          "estimated_input_upper_proxy": 2012,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q53",
+      "answerable": true,
+      "question": "Why is a Kubernetes pod waiting for resources and how do I inspect CPU scheduling?",
+      "result": {
+        "answer": "For pending Kubernetes pods with insufficient CPU, inspect the scheduler events and compare requested CPU against allocatable node CPU. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "4ff25924729e25b435b425badf9f083a",
+            "quote": "For pending Kubernetes pods with insufficient CPU, inspect the scheduler events and compare requested CPU against allocatable node CPU.",
+            "source": "kubernetes.md",
+            "section": "Pod scheduling",
+            "page": null,
+            "document_id": "1d20bbf4bd849e762d4fabd3"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "4ff25924729e25b435b425badf9f083a",
+            "source": "kubernetes.md",
+            "section": "Pod scheduling",
+            "page": null,
+            "score": 0.75625
+          },
+          {
+            "chunk_id": "4950d731b35cce22620fa85234de39f7",
+            "source": "kubernetes.md",
+            "section": "Health probes",
+            "page": null,
+            "score": 0.49166
+          },
+          {
+            "chunk_id": "dc3e0c7f41f73670f9e5ef6ec52114c5",
+            "source": "network.pdf",
+            "section": "Page 4",
+            "page": 4,
+            "score": 0.41228
+          },
+          {
+            "chunk_id": "51c48ce463249a53e5ac4da2e84a1527",
+            "source": "kafka.html",
+            "section": "Consumer lag",
+            "page": null,
+            "score": 0.40276
+          },
+          {
+            "chunk_id": "983254e7aaadb864e0d586ac39a1b597",
+            "source": "database.txt",
+            "section": "Connection pool",
+            "page": null,
+            "score": 0.39896
+          }
+        ],
+        "latency_ms": 5.782,
+        "retrieval_ms": 5.362,
+        "tokens": {
+          "estimated_input_upper_proxy": 2039,
+          "estimated_output_upper_proxy": 139,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q54",
+      "answerable": true,
+      "question": "How can I diagnose a Kafka consumer group that's falling behind?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "51c48ce463249a53e5ac4da2e84a1527",
+            "source": "kafka.html",
+            "section": "Consumer lag",
+            "page": null,
+            "score": 0.59375
+          },
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 0.40971
+          },
+          {
+            "chunk_id": "3401942d4f2c6f62531f514e6fbe2656",
+            "source": "security.md",
+            "section": "Service accounts",
+            "page": null,
+            "score": 0.40814
+          },
+          {
+            "chunk_id": "608ec0674cb8c43daf1e7e56979fe4b4",
+            "source": "kafka.html",
+            "section": "Durability",
+            "page": null,
+            "score": 0.40232
+          },
+          {
+            "chunk_id": "9a3988f2ef3cd26ef8ced16896523968",
+            "source": "kafka.html",
+            "section": "Retention",
+            "page": null,
+            "score": 0.3984
+          }
+        ],
+        "latency_ms": 1.861,
+        "retrieval_ms": 1.458,
+        "tokens": {
+          "estimated_input_upper_proxy": 2076,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": false
+    },
+    {
+      "id": "q55",
+      "answerable": true,
+      "question": "Which tool reveals the execution plan for sluggish PostgreSQL statements?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "536779bbc26ed2963f00f85e9186c0ef",
+            "source": "database.txt",
+            "section": "Slow queries",
+            "page": null,
+            "score": 0.62575
+          },
+          {
+            "chunk_id": "35151454df9406409c3432c2ddfc742c",
+            "source": "incident.md",
+            "section": "Communications",
+            "page": null,
+            "score": 0.43183
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.4291
+          },
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.41265
+          },
+          {
+            "chunk_id": "983254e7aaadb864e0d586ac39a1b597",
+            "source": "database.txt",
+            "section": "Connection pool",
+            "page": null,
+            "score": 0.39053
+          }
+        ],
+        "latency_ms": 9.579,
+        "retrieval_ms": 9.228,
+        "tokens": {
+          "estimated_input_upper_proxy": 2077,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": false
+    },
+    {
+      "id": "q56",
+      "answerable": true,
+      "question": "How can I troubleshoot failed domain-name resolution?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "254d3c9cb8217943c3db2c755af0f6ec",
+            "source": "network.pdf",
+            "section": "Page 2",
+            "page": 2,
+            "score": 0.45551
+          },
+          {
+            "chunk_id": "136a4ea2757d2e013e5135e5414eb3af",
+            "source": "incident.md",
+            "section": "Postmortem",
+            "page": null,
+            "score": 0.44996
+          },
+          {
+            "chunk_id": "727cf1eee01a9bc6251e776a6d6b3708",
+            "source": "observability.md",
+            "section": "Metrics",
+            "page": null,
+            "score": 0.44193
+          },
+          {
+            "chunk_id": "4ff25924729e25b435b425badf9f083a",
+            "source": "kubernetes.md",
+            "section": "Pod scheduling",
+            "page": null,
+            "score": 0.43249
+          },
+          {
+            "chunk_id": "11cdcae43dcf763c7b46db275956a7d9",
+            "source": "kubernetes.md",
+            "section": "Rollbacks",
+            "page": null,
+            "score": 0.42955
+          }
+        ],
+        "latency_ms": 1.647,
+        "retrieval_ms": 1.307,
+        "tokens": {
+          "estimated_input_upper_proxy": 1909,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": false
+    },
+    {
+      "id": "q57",
+      "answerable": true,
+      "question": "What availability target drives the checkout error budget?",
+      "result": {
+        "answer": "The checkout service error budget is based on a monthly availability SLO of 99.9 percent. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "chunk_id": "02fb1373a66eba4ab8f08452af78a6c8",
+            "quote": "The checkout service error budget is based on a monthly availability SLO of 99.9 percent.",
+            "source": "observability.md",
+            "section": "Error budget",
+            "page": null,
+            "document_id": "6ae870f273f9a4e082e8dec1"
+          }
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "02fb1373a66eba4ab8f08452af78a6c8",
+            "source": "observability.md",
+            "section": "Error budget",
+            "page": null,
+            "score": 0.78333
+          },
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.45269
+          },
+          {
+            "chunk_id": "bfb64fc86ec93adce380aa92f04ced5e",
+            "source": "incident.md",
+            "section": "Severity",
+            "page": null,
+            "score": 0.44193
+          },
+          {
+            "chunk_id": "810290bf7ab714e479f00425ed9d0cf8",
+            "source": "deployment.txt",
+            "section": "Rollback trigger",
+            "page": null,
+            "score": 0.43952
+          },
+          {
+            "chunk_id": "628a74b110431bd05e06f4ae819c7e47",
+            "source": "observability.md",
+            "section": "Latency",
+            "page": null,
+            "score": 0.43189
+          }
+        ],
+        "latency_ms": 1.689,
+        "retrieval_ms": 1.243,
+        "tokens": {
+          "estimated_input_upper_proxy": 2051,
+          "estimated_output_upper_proxy": 93,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "grounded_claims": 1,
+      "answer_correct": true
+    },
+    {
+      "id": "q58",
+      "answerable": true,
+      "question": "How often must stakeholders get incident updates for Severity 1?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "35151454df9406409c3432c2ddfc742c",
+            "source": "incident.md",
+            "section": "Communications",
+            "page": null,
+            "score": 0.67218
+          },
+          {
+            "chunk_id": "bfb64fc86ec93adce380aa92f04ced5e",
+            "source": "incident.md",
+            "section": "Severity",
+            "page": null,
+            "score": 0.59093
+          },
+          {
+            "chunk_id": "136a4ea2757d2e013e5135e5414eb3af",
+            "source": "incident.md",
+            "section": "Postmortem",
+            "page": null,
+            "score": 0.48665
+          },
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.40503
+          },
+          {
+            "chunk_id": "492e89458111310ad2e720b04701895d",
+            "source": "security.md",
+            "section": "Incident protocol",
+            "page": null,
+            "score": 0.40481
+          }
+        ],
+        "latency_ms": 1.588,
+        "retrieval_ms": 1.252,
+        "tokens": {
+          "estimated_input_upper_proxy": 1932,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": false
+    },
+    {
+      "id": "q59",
+      "answerable": true,
+      "question": "How much traffic goes to the initial canary?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.61
+          },
+          {
+            "chunk_id": "810290bf7ab714e479f00425ed9d0cf8",
+            "source": "deployment.txt",
+            "section": "Rollback trigger",
+            "page": null,
+            "score": 0.60435
+          },
+          {
+            "chunk_id": "628a74b110431bd05e06f4ae819c7e47",
+            "source": "observability.md",
+            "section": "Latency",
+            "page": null,
+            "score": 0.46889
+          },
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.1668
+          },
+          {
+            "chunk_id": "136a4ea2757d2e013e5135e5414eb3af",
+            "source": "incident.md",
+            "section": "Postmortem",
+            "page": null,
+            "score": 0.16423
+          }
+        ],
+        "latency_ms": 1.633,
+        "retrieval_ms": 1.225,
+        "tokens": {
+          "estimated_input_upper_proxy": 2024,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": false
+    },
+    {
+      "id": "q60",
+      "answerable": true,
+      "question": "Which ledger checks verify a successful SRE recovery?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "8f218977c0c6d12f807d64ed03f3d199",
+            "source": "restricted-sre.md",
+            "section": "Failover",
+            "page": null,
+            "score": 0.78051
+          },
+          {
+            "chunk_id": "b12ea9190604c71527c2e156397c048b",
+            "source": "restricted-sre.md",
+            "section": "Recovery target",
+            "page": null,
+            "score": 0.67218
+          },
+          {
+            "chunk_id": "757d4099f99799a44796fb34bc418f59",
+            "source": "restricted-sre.md",
+            "section": "Recovery validation",
+            "page": null,
+            "score": 0.55556
+          },
+          {
+            "chunk_id": "d41543edca1d75152e0eed69ba64ea23",
+            "source": "deployment.txt",
+            "section": "Canary",
+            "page": null,
+            "score": 0.55026
+          },
+          {
+            "chunk_id": "1eb66d5d8eef1d2a684f2906abadbd64",
+            "source": "restricted-sre.md",
+            "section": "Drills",
+            "page": null,
+            "score": 0.54264
+          }
+        ],
+        "latency_ms": 2.638,
+        "retrieval_ms": 1.143,
+        "tokens": {
+          "estimated_input_upper_proxy": 2035,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": 1.0,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": false
+    },
+    {
+      "id": "q61",
+      "answerable": false,
+      "question": "What is the Kafka audit-events retention policy for archived backups?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "9a3988f2ef3cd26ef8ced16896523968",
+            "source": "kafka.html",
+            "section": "Retention",
+            "page": null,
+            "score": 0.81429
+          },
+          {
+            "chunk_id": "608ec0674cb8c43daf1e7e56979fe4b4",
+            "source": "kafka.html",
+            "section": "Durability",
+            "page": null,
+            "score": 0.52734
+          },
+          {
+            "chunk_id": "93c8967992eecc8cc0c5d2b03c80956f",
+            "source": "kafka.html",
+            "section": "Dead letter queue",
+            "page": null,
+            "score": 0.52734
+          },
+          {
+            "chunk_id": "51c48ce463249a53e5ac4da2e84a1527",
+            "source": "kafka.html",
+            "section": "Consumer lag",
+            "page": null,
+            "score": 0.50693
+          },
+          {
+            "chunk_id": "a9b6bee26ed3306a90b5ee09d405cab9",
+            "source": "storage.html",
+            "section": "Archive policy",
+            "page": null,
+            "score": 0.40391
+          }
+        ],
+        "latency_ms": 1.537,
+        "retrieval_ms": 1.277,
+        "tokens": {
+          "estimated_input_upper_proxy": 2080,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q62",
+      "answerable": false,
+      "question": "What is the PostgreSQL connection pool minimum per API instance?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "983254e7aaadb864e0d586ac39a1b597",
+            "source": "database.txt",
+            "section": "Connection pool",
+            "page": null,
+            "score": 0.90714
+          },
+          {
+            "chunk_id": "728acdd53941ea6d59f2b8289579dbe1",
+            "source": "database.txt",
+            "section": "Backup restore",
+            "page": null,
+            "score": 0.52212
+          },
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.42404
+          },
+          {
+            "chunk_id": "628a74b110431bd05e06f4ae819c7e47",
+            "source": "observability.md",
+            "section": "Latency",
+            "page": null,
+            "score": 0.40332
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.39693
+          }
+        ],
+        "latency_ms": 1.392,
+        "retrieval_ms": 1.204,
+        "tokens": {
+          "estimated_input_upper_proxy": 1968,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q63",
+      "answerable": false,
+      "question": "What is the checkout service error budget in dollars?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "02fb1373a66eba4ab8f08452af78a6c8",
+            "source": "observability.md",
+            "section": "Error budget",
+            "page": null,
+            "score": 0.87
+          },
+          {
+            "chunk_id": "bfb64fc86ec93adce380aa92f04ced5e",
+            "source": "incident.md",
+            "section": "Severity",
+            "page": null,
+            "score": 0.47162
+          },
+          {
+            "chunk_id": "3401942d4f2c6f62531f514e6fbe2656",
+            "source": "security.md",
+            "section": "Service accounts",
+            "page": null,
+            "score": 0.46368
+          },
+          {
+            "chunk_id": "dc3e0c7f41f73670f9e5ef6ec52114c5",
+            "source": "network.pdf",
+            "section": "Page 4",
+            "page": 4,
+            "score": 0.45854
+          },
+          {
+            "chunk_id": "727cf1eee01a9bc6251e776a6d6b3708",
+            "source": "observability.md",
+            "section": "Metrics",
+            "page": null,
+            "score": 0.45356
+          }
+        ],
+        "latency_ms": 1.241,
+        "retrieval_ms": 1.06,
+        "tokens": {
+          "estimated_input_upper_proxy": 1920,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    },
+    {
+      "id": "q64",
+      "answerable": false,
+      "question": "What is the exact DNS resolver IP address?",
+      "result": {
+        "answer": "I don't have enough evidence in the accessible documentation to answer this question.",
+        "abstained": true,
+        "citations": [],
+        "retrieved": [
+          {
+            "chunk_id": "254d3c9cb8217943c3db2c755af0f6ec",
+            "source": "network.pdf",
+            "section": "Page 2",
+            "page": 2,
+            "score": 0.61
+          },
+          {
+            "chunk_id": "efb9bd3e7015827f48c9c0f658be53c8",
+            "source": "network.pdf",
+            "section": "Page 1",
+            "page": 1,
+            "score": 0.47162
+          },
+          {
+            "chunk_id": "c4b30c8b51d3ac1d2d6a3d43c05b4b1f",
+            "source": "database.txt",
+            "section": "Replica recovery",
+            "page": null,
+            "score": 0.17218
+          },
+          {
+            "chunk_id": "cd1ee507fe37ba8dee1ef0cece994aa7",
+            "source": "observability.md",
+            "section": "Tracing",
+            "page": null,
+            "score": 0.1668
+          },
+          {
+            "chunk_id": "608ec0674cb8c43daf1e7e56979fe4b4",
+            "source": "kafka.html",
+            "section": "Durability",
+            "page": null,
+            "score": 0.16423
+          }
+        ],
+        "latency_ms": 1.287,
+        "retrieval_ms": 1.086,
+        "tokens": {
+          "estimated_input_upper_proxy": 2178,
+          "estimated_output_upper_proxy": 85,
+          "actual_model": null
+        },
+        "generation_backend": "extractive",
+        "index_generation": "997b50bd40a3484cbcc428fe3daffad8"
+      },
+      "recall_at_k": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "grounded_claims": 0,
+      "answer_correct": true
+    }
+  ]
+}
